@@ -1,6 +1,6 @@
-# Release contents (v1.0.6-submission)
+# Release contents (v1.0.7-submission)
 
-What the submitted version contains, where each part lives, and what is not deposited and why (draft 20, item 4; updated for v1.0.6, draft 23). "Repository" means the git tag, which is also the repository archive on Zenodo (`rumen-multicohort-replication-v1.0.6-submission.tar.gz`). v1.0.6 adds Amendment 49 (two corrections of the record: the published direction of T3 and the archaeal Simpson evenness endpoint), whose outputs are in `results/late_a49/`. "Zenodo" means one of the four data archives in the same record; their paths are relative to the repository root. `docs/REPRODUCTION_CHECK.md` records a rebuild from a fresh clone and the four Zenodo archives in new environments.
+What the submitted version contains, where each part lives, and what is not deposited and why (draft 20, item 4; updated for v1.0.6, draft 23, and v1.0.7, draft 24). "Repository" means the git tag, which is also the repository archive on Zenodo (`rumen-multicohort-replication-v1.0.7-submission.tar.gz`). v1.0.6 added Amendment 49 (two corrections of the record: the published direction of T3 and the archaeal Simpson evenness endpoint), whose outputs are in `results/late_a49/`; v1.0.7 adds the number check of the submitted text (draft 24) and names the two-sided-rule columns of the Additional file 2 diversity sheet, and changes no analysis or number. "Zenodo" means one of the four data archives in the same record; their paths are relative to the repository root. `docs/REPRODUCTION_CHECK.md` records a rebuild from a fresh clone and the four Zenodo archives in new environments.
 
 ## 1. Analysis scripts
 
@@ -62,7 +62,7 @@ What the submitted version contains, where each part lives, and what is not depo
 
 | Item | Where |
 |---|---|
-| Every number in the manuscript with the result file it comes from | Repository, `results/manifest/` (`headline_numbers.tsv`, `table_numbers.tsv`, `draft17_numbers.tsv` to `draft21_numbers.tsv`; `draft23_all_numbers.tsv` for the submitted text, checked by script 150 in `draft23_number_diff_report.txt`), `results/late_a47/manifest_a47.tsv`, `results/late_a48/manifest_a48.tsv` |
+| Every number in the manuscript with the result file it comes from | Repository, `results/manifest/` (`headline_numbers.tsv`, `table_numbers.tsv`, `draft17_numbers.tsv` to `draft21_numbers.tsv`; `draft24_all_numbers.tsv` for the submitted text, checked by script 150 in `draft24_number_diff_report.txt`; `draft22_*` and `draft23_*` for the earlier drafts), `results/late_a47/manifest_a47.tsv`, `results/late_a48/manifest_a48.tsv` |
 | Figures 1, 2, 4, 5, Additional file 4 and the Table 4 data, with script and source for each | Repository, `results/figures_draft18/` and its `README.md` |
 | Figure 3 | Repository, `results/figures_manuscript/fig3_calibration.*` (script 103; reads `results/scan_null/` from Zenodo) |
 | Additional files 1 to 4 and their sources | Repository, `results/additional_files_draft18/` (scripts 141, 142, 144, 146, and 149 for the Amendment 49 sheets) |

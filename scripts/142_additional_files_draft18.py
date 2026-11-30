@@ -170,7 +170,8 @@ S = [  # (sheet name <= 31 chars, frame, note)
  ("A48 clade ratio influence", rd(f"{A48}/clade_ratio/influence.tsv"), "48.9: Wallace CH4 per kg DMI, current cell: Cook's distance refit and MM regression."),
  ("A48 clade ratio assignment", rd(f"{A48}/clade_ratio/assignment.tsv"), "48.9: share of ASVs assigned at each margin."),
 ]
-dv = ra("diversity/diversity_pooled.tsv"); dc = pd.concat([ra(f"diversity/{c}_diversity.tsv") for c in ("nelore", "charolais_mrna", "alberta_all")], ignore_index=True)
+# draft 24: the two columns that apply the planned two-sided rule are named as such in the sheet (values unchanged; the result file keeps its names)
+dv = ra("diversity/diversity_pooled.tsv").rename(columns={"concordant": "concordant_two_sided_rule", "label": "label_two_sided_rule"}); dc = pd.concat([ra(f"diversity/{c}_diversity.tsv") for c in ("nelore", "charolais_mrna", "alberta_all")], ignore_index=True)
 S += [
  ("A49 changes", ra("changes.tsv"), "Amendment 49 (correction made after all results were seen): every value that changed when T3 took its published direction (higher in L-RFI, "
   "Li et al. 2019), file by file, before and after (script 149, mode diff). No estimate, interval, p or q value changed; every changed row with a target id is T3; "
@@ -186,7 +187,8 @@ S += [
   "It is computed per rarefaction (S = genera present in that rarefied sample) and averaged over the same 100 rarefactions as Amendment 44 (same seed and model). "
   "The four source endpoints (bacterial Shannon evenness, bacterial Shannon index, archaeal Simpson evenness, archaeal inverse Simpson) are pooled (REML over the beef cohorts) "
   "with BH over the four; the Simpson index (1 - D), used in Amendment 44, is reported alone as exploratory, outside the correction family. Tests are two-sided as planned; "
-  "source_dir and sign_agrees_with_source give the direction Li et al. report and whether the pooled sign agrees."),
+  "concordant_two_sided_rule and label_two_sided_rule apply that planned rule, without a direction ('concordant' and 'label' in results/late_a49/diversity/diversity_pooled.tsv); "
+  "source_dir and sign_agrees_with_source are the directional comparison with Li et al.: the direction they report and whether the pooled sign agrees (it agrees for none of the four)."),
  ("A49 diversity, per cohort", dc, "Amendment 49: per cohort and index, genera present, rarefaction depth, n, df, t (W) and partial r of the RFI term (scripts lib_late.R and 105 with A49=1)."),
 ]
 assert all(len(n) <= 31 for n, _, _ in S), [n for n, _, _ in S if len(n) > 31]
