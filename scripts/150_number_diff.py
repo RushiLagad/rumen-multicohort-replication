@@ -255,6 +255,9 @@ def check(manifest, docx_path, root, report=None):
         if k in best: return best[k]
         if r.get("cell"):   # a table cell: matched by its row label and column header, not by its text
             hit = [i for i, u in enumerate(U) if u["section"] == r["section"] and u["subsection"] == r["subsection"] and u.get("cell") == r["cell"]]
+            if len(hit) > 1:   # two rows with the same label cells (e.g. two Table 4 rows with the same patterns): the cell whose text is closest
+                sc = sorted(((difflib.SequenceMatcher(None, r["sentence"], U[i]["text"], autojunk=False).ratio(), i) for i in hit), reverse=True)
+                hit = [sc[0][1]] if sc[0][0] >= 0.6 and (len(sc) == 1 or sc[0][0] > sc[1][0]) else []
             best[k] = hit[0] if len(hit) == 1 else None
             return best[k]
         cands = [(i, u) for i, u in enumerate(U) if u["section"] == r["section"] and u["subsection"] == r["subsection"]]

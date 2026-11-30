@@ -62,7 +62,7 @@ What the submitted version contains, where each part lives, and what is not depo
 
 | Item | Where |
 |---|---|
-| Every number in the manuscript with the result file it comes from | Repository, `results/manifest/` (`headline_numbers.tsv`, `table_numbers.tsv`, `draft17_numbers.tsv` to `draft21_numbers.tsv`; `draft23_all_numbers.tsv` for the submitted text), `results/late_a47/manifest_a47.tsv`, `results/late_a48/manifest_a48.tsv` |
+| Every number in the manuscript with the result file it comes from | Repository, `results/manifest/` (`headline_numbers.tsv`, `table_numbers.tsv`, `draft17_numbers.tsv` to `draft21_numbers.tsv`; `draft23_all_numbers.tsv` for the submitted text, checked by script 150 in `draft23_number_diff_report.txt`), `results/late_a47/manifest_a47.tsv`, `results/late_a48/manifest_a48.tsv` |
 | Figures 1, 2, 4, 5, Additional file 4 and the Table 4 data, with script and source for each | Repository, `results/figures_draft18/` and its `README.md` |
 | Figure 3 | Repository, `results/figures_manuscript/fig3_calibration.*` (script 103; reads `results/scan_null/` from Zenodo) |
 | Additional files 1 to 4 and their sources | Repository, `results/additional_files_draft18/` (scripts 141, 142, 144, 146, and 149 for the Amendment 49 sheets) |
