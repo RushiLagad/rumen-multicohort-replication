@@ -1,4 +1,4 @@
-# Number diff: Lagad_Goswami_Microbiome_draft24_v1.0.7_clean.docx (MD5 461ea725dae7d3395024d5c1cdb0be4c) against results/manifest/final_v1.0.7_all_numbers.tsv, outputs at commit a8576bb9
+# Number diff: Lagad_Goswami_Microbiome_draft24_v1.0.7_clean.docx (MD5 461ea725dae7d3395024d5c1cdb0be4c) against results/manifest/final_v1.0.7_all_numbers.tsv, outputs at commit 009e43ba
 numbers in the text: 922; excluded by rule: 271; manifest rows: 922; matched and recomputed: 922
 mismatches: 0; numbers with no manifest row: 0; manifest rows no longer in the text: 0
 
