@@ -1,12 +1,12 @@
 # Reproduction check (clean environment)
 
-Draft 20, item 3, requested by Dr. Goswami. Run 2026-11-30 11:46 by scripts/147_reproduction_check.sh; reporting only (no new analysis, and nothing in the working repository was changed).
+Draft 20, item 3, requested by Dr. Goswami. Run 2026-11-30 12:31 by scripts/147_reproduction_check.sh; reporting only (no new analysis, and nothing in the working repository was changed).
 
 **Result: PASS: every regenerated output matches the committed file.**
 
 ## What was done
 
-1. Fresh clone of git@github.com:RushiLagad/rumen-multicohort-replication.git (branch master) at commit `c9a8163c` into a new folder (/data/repro_v106b/repo).
+1. Fresh clone of git@github.com:RushiLagad/rumen-multicohort-replication.git (branch master) at commit `648b67d9` into a new folder (/data/repro_v107/repo).
 2. The four data archives downloaded from the published Zenodo record 24327001 (https://zenodo.org/records/24327001), MD5 checked against the record (read_qc_and_classification.tar.gz, scan_null.tar.gz, profiles_gtdb_full_counts.tar.gz, late_a46_ancombc2_fl.tar.gz), and unpacked at the clone root.
 3. Two new conda environments built only from the clone's environment files: `env/rumen-r.yml` (R analysis and figures) and `env/reporting.yml` (Python reporting, pandoc, rsvg-convert).
 4. From the committed results, regenerated and compared with the committed files: the number manifests behind Tables 1 to 5 (scripts 126, 127, 143, 145, 146), Figures 1 to 5 (140 and rsvg-convert, 139, 103) and Additional files 1 to 4 (142).
@@ -32,12 +32,12 @@ Draft 20, item 3, requested by Dr. Goswami. Run 2026-11-30 11:46 by scripts/147_
 ## Commands
 
 ```
-systemd-run --user --unit=repro-v104 -p MemoryMax=32G -p MemorySwapMax=0 --setenv=PATH=... --setenv=SSH_AUTH_SOCK=... --working-directory=/data/rumen_multicohort bash scripts/147_reproduction_check.sh /data/repro_v106b
+systemd-run --user --unit=repro-v104 -p MemoryMax=32G -p MemorySwapMax=0 --setenv=PATH=... --setenv=SSH_AUTH_SOCK=... --working-directory=/data/rumen_multicohort bash scripts/147_reproduction_check.sh /data/repro_v107
 # commands run by the script, in order (from the clone root):
-git clone -q --branch master 'git@github.com:RushiLagad/rumen-multicohort-replication.git' '/data/repro_v106b/repo' && cd '/data/repro_v106b/repo' && { [ -z '' ] || git checkout -q ''; }
-'/home/rlagad/mambaforge/bin/mamba' env create -y -q -p '/data/repro_v106b/envs/rumen-r' -f '/data/repro_v106b/repo/env/rumen-r.yml'
-'/home/rlagad/mambaforge/bin/mamba' env create -y -q -p '/data/repro_v106b/envs/reporting' -f '/data/repro_v106b/repo/env/reporting.yml'
-'/data/repro_v106b/envs/reporting/bin/python' - '24327001' '/data/repro_v106b/dl' <<'EOF'
+git clone -q --branch master 'git@github.com:RushiLagad/rumen-multicohort-replication.git' '/data/repro_v107/repo' && cd '/data/repro_v107/repo' && { [ -z '' ] || git checkout -q ''; }
+'/home/rlagad/mambaforge/bin/mamba' env create -y -q -p '/data/repro_v107/envs/rumen-r' -f '/data/repro_v107/repo/env/rumen-r.yml'
+'/home/rlagad/mambaforge/bin/mamba' env create -y -q -p '/data/repro_v107/envs/reporting' -f '/data/repro_v107/repo/env/reporting.yml'
+'/data/repro_v107/envs/reporting/bin/python' - '24327001' '/data/repro_v107/dl' <<'EOF'
 import sys, json, hashlib, urllib.request
 rec, d = sys.argv[1], sys.argv[2]
 r = json.load(urllib.request.urlopen(urllib.request.Request(f'https://zenodo.org/api/records/{rec}', headers={'Accept': 'application/json'})))
@@ -47,66 +47,66 @@ for f in fs:
     p = f'{d}/{f["key"]}'; urllib.request.urlretrieve(f['links']['self'], p); h = hashlib.md5(open(p, 'rb').read()).hexdigest()
     ok = 'md5:' + h == f['checksum']; print(f['key'], h, 'matches the record' if ok else 'DOES NOT MATCH ' + f['checksum']); assert ok
 EOF
-for a in '/data/repro_v106b'/dl/*.tar.gz; do tar -xzf "$a" -C '/data/repro_v106b/repo' || exit 1; done; ls -d profiles_gtdb_full/nelore results/scan_null results/late_a46/ancombc2_fl
-RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/reporting/bin/python' scripts/126_manifest_tables.py
-RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/reporting/bin/python' scripts/127_manifest_draft17.py
-'/data/repro_v106b/envs/reporting/bin/python' scripts/143_manifest_draft18.py '/data/repro_v106b/repo'
-'/data/repro_v106b/envs/reporting/bin/python' scripts/145_manifest_draft19.py '/data/repro_v106b/repo'
-'/data/repro_v106b/envs/reporting/bin/python' scripts/146_p_compare.py '/data/repro_v106b/repo'
-'/data/repro_v106b/envs/reporting/bin/python' scripts/148_sample_map.py '/data/repro_v106b/repo'
-'/data/repro_v106b/envs/reporting/bin/python' scripts/140_figure1_compact.py '/data/repro_v106b/repo' && cd results/figures_draft18 && rsvg-convert -d 300 -p 300 -b white -f png -o fig1_study_design.png fig1_study_design.svg && rsvg-convert -b white -f pdf -o fig1_study_design.pdf fig1_study_design.svg
-RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/139_figures_draft18.R
-RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/103_figures_2to4.R
-'/data/repro_v106b/envs/reporting/bin/python' scripts/142_additional_files_draft18.py '/data/repro_v106b/repo'
-cp plan/target_keys.tsv '/data/repro_v106b/target_keys_a49.tsv' && cp plan/target_keys_a48.tsv plan/target_keys.tsv
- env  A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R nelore species && env  A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R nelore genus && env  A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R nelore family && env  A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R nelore phylum && env  A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R charolais_mrna species && env  A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R charolais_mrna genus && env  A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R charolais_mrna family && env  A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R charolais_mrna phylum && env ALBERTA_ALL=1 A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/65_estimate_alberta.R genus && env ALBERTA_ALL=1 A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/65_estimate_alberta.R family && env  A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/81_estimate_methane.R difford_bact real && env  A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/81_estimate_methane.R difford_arch real && env  A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/81_estimate_methane.R wallace_prokaryotes real && env DEPTH=1 A46=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/81_estimate_methane.R wallace_prokaryotes real && env A48=1 TRAIT=ch4_dmi RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/81_estimate_methane.R wallace_prokaryotes real && ls work/a46_inputs/*.rds | wc -l
-RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/112_a46_effect_size.R
-A48_OUT='/data/repro_v106b/out/late_a48' RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/128_a48_seven.R
-cp '/data/repro_v106b/target_keys_a49.tsv' plan/target_keys.tsv && git diff --quiet HEAD -- plan/target_keys.tsv
-A49_OUT='/data/repro_v106b/out/late_a49' RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/149_a49_direction.R build
-A49=1 A49_OUT='/data/repro_v106b/out/late_a49' RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/128_a48_seven.R
-A49=1 A49_OUT='/data/repro_v106b/out/late_a49' RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/134_a48_power.R
-A49=1 A49_OUT='/data/repro_v106b/out/late_a49' '/data/repro_v106b/envs/reporting/bin/python' scripts/141_a48_ledger.py '/data/repro_v106b/repo'
-A49=1 A49_OUT='/data/repro_v106b/out/late_a49' '/data/repro_v106b/envs/reporting/bin/python' scripts/144_a48_source_audit.py '/data/repro_v106b/repo'
-A49=1 A49_OUT='/data/repro_v106b/out/late_a49' '/data/repro_v106b/envs/reporting/bin/python' scripts/146_p_compare.py '/data/repro_v106b/repo'
-A49_OUT='/data/repro_v106b/out/late_a49' RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/149_a49_direction.R diff
-for u in 'scripts/21_estimate_targets.R nelore genus' 'scripts/21_estimate_targets.R charolais_mrna genus'; do env LATE=diversity LATE_SEEDS=real A49=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' $u || exit 1; done && env ALBERTA_ALL=1 LATE=diversity LATE_SEEDS=real A49=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/65_estimate_alberta.R genus && env A49=1 RUMEN_ROOT='/data/repro_v106b/repo' '/data/repro_v106b/envs/rumen-r/bin/Rscript' scripts/107_late_hedges_diversity.R
-'/data/repro_v106b/envs/reporting/bin/python' scripts/147_compare.py perm '/data/repro_v106b/repo' '/data/repro_v106b/out/perm.tsv'
+for a in '/data/repro_v107'/dl/*.tar.gz; do tar -xzf "$a" -C '/data/repro_v107/repo' || exit 1; done; ls -d profiles_gtdb_full/nelore results/scan_null results/late_a46/ancombc2_fl
+RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/reporting/bin/python' scripts/126_manifest_tables.py
+RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/reporting/bin/python' scripts/127_manifest_draft17.py
+'/data/repro_v107/envs/reporting/bin/python' scripts/143_manifest_draft18.py '/data/repro_v107/repo'
+'/data/repro_v107/envs/reporting/bin/python' scripts/145_manifest_draft19.py '/data/repro_v107/repo'
+'/data/repro_v107/envs/reporting/bin/python' scripts/146_p_compare.py '/data/repro_v107/repo'
+'/data/repro_v107/envs/reporting/bin/python' scripts/148_sample_map.py '/data/repro_v107/repo'
+'/data/repro_v107/envs/reporting/bin/python' scripts/140_figure1_compact.py '/data/repro_v107/repo' && cd results/figures_draft18 && rsvg-convert -d 300 -p 300 -b white -f png -o fig1_study_design.png fig1_study_design.svg && rsvg-convert -b white -f pdf -o fig1_study_design.pdf fig1_study_design.svg
+RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/139_figures_draft18.R
+RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/103_figures_2to4.R
+'/data/repro_v107/envs/reporting/bin/python' scripts/142_additional_files_draft18.py '/data/repro_v107/repo'
+cp plan/target_keys.tsv '/data/repro_v107/target_keys_a49.tsv' && cp plan/target_keys_a48.tsv plan/target_keys.tsv
+ env  A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R nelore species && env  A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R nelore genus && env  A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R nelore family && env  A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R nelore phylum && env  A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R charolais_mrna species && env  A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R charolais_mrna genus && env  A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R charolais_mrna family && env  A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/21_estimate_targets.R charolais_mrna phylum && env ALBERTA_ALL=1 A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/65_estimate_alberta.R genus && env ALBERTA_ALL=1 A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/65_estimate_alberta.R family && env  A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/81_estimate_methane.R difford_bact real && env  A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/81_estimate_methane.R difford_arch real && env  A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/81_estimate_methane.R wallace_prokaryotes real && env DEPTH=1 A46=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/81_estimate_methane.R wallace_prokaryotes real && env A48=1 TRAIT=ch4_dmi RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/81_estimate_methane.R wallace_prokaryotes real && ls work/a46_inputs/*.rds | wc -l
+RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/112_a46_effect_size.R
+A48_OUT='/data/repro_v107/out/late_a48' RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/128_a48_seven.R
+cp '/data/repro_v107/target_keys_a49.tsv' plan/target_keys.tsv && git diff --quiet HEAD -- plan/target_keys.tsv
+A49_OUT='/data/repro_v107/out/late_a49' RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/149_a49_direction.R build
+A49=1 A49_OUT='/data/repro_v107/out/late_a49' RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/128_a48_seven.R
+A49=1 A49_OUT='/data/repro_v107/out/late_a49' RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/134_a48_power.R
+A49=1 A49_OUT='/data/repro_v107/out/late_a49' '/data/repro_v107/envs/reporting/bin/python' scripts/141_a48_ledger.py '/data/repro_v107/repo'
+A49=1 A49_OUT='/data/repro_v107/out/late_a49' '/data/repro_v107/envs/reporting/bin/python' scripts/144_a48_source_audit.py '/data/repro_v107/repo'
+A49=1 A49_OUT='/data/repro_v107/out/late_a49' '/data/repro_v107/envs/reporting/bin/python' scripts/146_p_compare.py '/data/repro_v107/repo'
+A49_OUT='/data/repro_v107/out/late_a49' RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/149_a49_direction.R diff
+for u in 'scripts/21_estimate_targets.R nelore genus' 'scripts/21_estimate_targets.R charolais_mrna genus'; do env LATE=diversity LATE_SEEDS=real A49=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' $u || exit 1; done && env ALBERTA_ALL=1 LATE=diversity LATE_SEEDS=real A49=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/65_estimate_alberta.R genus && env A49=1 RUMEN_ROOT='/data/repro_v107/repo' '/data/repro_v107/envs/rumen-r/bin/Rscript' scripts/107_late_hedges_diversity.R
+'/data/repro_v107/envs/reporting/bin/python' scripts/147_compare.py perm '/data/repro_v107/repo' '/data/repro_v107/out/perm.tsv'
 ```
 
 ## Steps
 
 | Step | Exit code | Seconds |
 |---|---|---|
-| clone | 0 | 8 |
+| clone | 0 | 20 |
 | env_rumen_r | 0 | 19 |
-| env_reporting | 0 | 6 |
-| zenodo_download | 0 | 190 |
+| env_reporting | 0 | 5 |
+| zenodo_download | 0 | 271 |
 | unpack | 0 | 3 |
 | manifest_126 | 0 | 5 |
 | manifest_127 | 0 | 2 |
 | manifest_143 | 0 | 0 |
 | manifest_145 | 0 | 0 |
 | p_compare_146 | 0 | 1 |
-| sample_map_148 | 0 | 11 |
-| figure1_140 | 0 | 0 |
+| sample_map_148 | 0 | 10 |
+| figure1_140 | 0 | 1 |
 | figures_139 | 0 | 3 |
 | figures_103 | 0 | 22 |
-| additional_files_142 | 0 | 17 |
+| additional_files_142 | 0 | 16 |
 | keys_a48 | 0 | 0 |
-| dumps_a46 | 0 | 64 |
+| dumps_a46 | 0 | 63 |
 | clr_estimates_112 | 0 | 13 |
 | seven_claims_128 | 0 | 2 |
 | keys_a49 | 0 | 1 |
-| a49_build | 0 | 2 |
-| a49_claims_128 | 0 | 2 |
+| a49_build | 0 | 3 |
+| a49_claims_128 | 0 | 1 |
 | a49_power_134 | 0 | 1 |
 | a49_ledger_141 | 0 | 0 |
-| a49_counts_144 | 0 | 0 |
-| a49_p_146 | 0 | 1 |
+| a49_counts_144 | 0 | 1 |
+| a49_p_146 | 0 | 0 |
 | a49_diff | 0 | 1 |
 | a49_diversity | 0 | 17 |
-| permutation_nulls | 0 | 2 |
+| permutation_nulls | 0 | 1 |
 
 ## Comparisons
 
