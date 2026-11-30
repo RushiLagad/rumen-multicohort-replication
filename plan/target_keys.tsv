@@ -1,7 +1,7 @@
 set	id	target	target_rank	site	phenotype	direction	coef	stderr	qval	match_rank	gtdb_keys	n_keys	status	note
 Li	T1	unnamed RF19 (text: RF16)	16S clade	rumen	RFI	higher in L-RFI (ANG)			0.045			0	untestable_by_design	Greengenes clade label; no genome-based counterpart
 Li	T2	Firmicutes	phylum	rumen	RFI	higher in L-RFI (CHAR)			0.042	P	Firmicutes;Firmicutes_A;Firmicutes_B;Firmicutes_C;Firmicutes_D;Firmicutes_E;Firmicutes_F;Firmicutes_G;Firmicutes_H	9	mapped	NCBI name now Bacillota; GTDB splits into Firmicutes + suffixed phyla, summed
-Li	T3	Chloroflexi	phylum	rumen	RFI	not stated (CHAR)			0.046	P	Chloroflexota	1	mapped	NCBI/GTDB name Chloroflexota
+Li	T3	Chloroflexi	phylum	rumen	RFI	higher in L-RFI (CHAR)			0.046	P	Chloroflexota	1	mapped	NCBI/GTDB name Chloroflexota
 Li	T4	unclassified Methanomassiliicoccaceae	family	rumen	RFI	higher in H-RFI (CHAR)			0.014	F	Methanomassiliicoccaceae	1	mapped	tested as the whole family; flagged a priori (few reference genomes)
 Li	T5	Blautia	genus	rumen	RFI	higher in L-RFI (HYB)			0.035	G	Blautia;Blautia_A	2	mapped	
 Li	T6	Methanobrevibacter smithii	species	rumen	RFI	higher in L-RFI (HYB)			0.04	S	Methanobrevibacter_A smithii;Methanobrevibacter_A smithii_A	2	mapped	species-level sensitivity space

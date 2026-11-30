@@ -11,6 +11,8 @@ late_main <- function(A, feat, tk, md, terms, n, df, cohort, rank, prefix, root,
   if (startsWith(cohort, "alberta") && what != "spikein") stopifnot("Alberta late analyses use all animals (ALBERTA_ALL=1, Amendment 39)" = cohort == "alberta_all")
   A <- as.matrix(A); stopifnot(all(colnames(A) %in% rownames(md))); md <- md[colnames(A), , drop=FALSE]
   od <- file.path(root, "results", paste0("late_", if (what == "hedges") "hedges_g" else what)); dir.create(od, showWarnings=FALSE)
+  if (Sys.getenv("A49") == "1") { stopifnot("Amendment 49 reruns only the diversity indices" = what == "diversity", "commit Amendment 49 first" = any(grepl("^\\*\\*Amendment 49 \\(", pl)))
+    od <- file.path(root, "results", "late_a49", "diversity"); dir.create(od, recursive=TRUE, showWarnings=FALSE) }   # endpoint correction (Amendment 49): new folder
   if (what == "spikein") return(late_spike(if (is.null(X)) A[!grepl("^TGT_", rownames(A)), , drop=FALSE] else X, md, terms, df, prefix, od, perm_by))
   if (what == "mapping") return(late_mapping(A, feat, tk, cohort, rank, prefix, od))
   cat(LATE_LABEL, "|", what, "|", prefix, "| animals", ncol(A), "| features", nrow(A), "\n")
@@ -119,21 +121,27 @@ late_div <- function(X, md, terms, cohort, od, tax, lin) {
   set.seed(20261111); rows <- list(); vals <- data.frame(animal=rownames(md))
   for (d in c("Bacteria", "Archaea")) {
     Xd <- X[!is.na(dom) & dom == d, , drop=FALSE]; Xd <- Xd[rowSums(Xd) > 0, , drop=FALSE]; ng <- nrow(Xd); depth <- if (ng) min(colSums(Xd)) else 0
-    idx <- if (d == "Bacteria") c("bacterial_shannon_evenness", "bacterial_shannon") else c("archaeal_simpson", "archaeal_inverse_simpson")
+    # Amendment 49: Li et al. report archaeal Simpson evenness (mothur simpsoneven = (1/D) / S_obs), not 1 - D. With A49=1 it is added as a third archaeal index,
+    # (1/D) / S with S the genera present in that rarefied sample, averaged over the same 100 rarefactions (no extra random draws, so the other indices are unchanged)
+    idx <- if (d == "Bacteria") c("bacterial_shannon_evenness", "bacterial_shannon") else c("archaeal_simpson", "archaeal_inverse_simpson", if (Sys.getenv("A49") == "1") "archaeal_simpson_evenness")
     if (ng < 3 || depth < 2) { for (x in idx) rows[[x]] <- data.frame(index=x, domain=d, cohort=cohort, genera_present=ng, depth=depth, n=ncol(X), df=NA, W=NA, p=NA, r=NA,
         status=paste0("untestable: ", if (ng < 3) "fewer than 3 genera present" else "minimum library size below 2")); next }
-    acc <- matrix(0, ncol(Xd), 2); cnt <- matrix(0, ncol(Xd), 2)
+    acc <- matrix(0, ncol(Xd), length(idx)); cnt <- matrix(0, ncol(Xd), length(idx))
     for (b in 1:100) { R <- rarefy_once(Xd, depth); P <- sweep(R, 2, depth, "/"); S <- colSums(R > 0)
       H <- -colSums(ifelse(P > 0, P * log(P), 0)); D <- colSums(P^2)
-      v1 <- if (d == "Bacteria") ifelse(S > 1, H / log(S), NA) else 1 - D; v2 <- if (d == "Bacteria") H else 1 / D
-      for (q in 1:2) { x <- if (q == 1) v1 else v2; ok <- is.finite(x); acc[ok, q] <- acc[ok, q] + x[ok]; cnt[ok, q] <- cnt[ok, q] + 1 } }
+      v1 <- if (d == "Bacteria") ifelse(S > 1, H / log(S), NA) else 1 - D; v2 <- if (d == "Bacteria") H else 1 / D; V <- list(v1, v2, (1 / D) / S)
+      for (q in seq_along(idx)) { x <- V[[q]]; ok <- is.finite(x); acc[ok, q] <- acc[ok, q] + x[ok]; cnt[ok, q] <- cnt[ok, q] + 1 } }
     I <- acc / cnt
-    for (q in 1:2) { y <- I[, q]; vals[[idx[q]]] <- y; okk <- is.finite(y); fm <- lm.fit(mm[okk, , drop=FALSE], y[okk]); dfq <- sum(okk) - ncol(mm)
+    for (q in seq_along(idx)) { y <- I[, q]; vals[[idx[q]]] <- y; okk <- is.finite(y); fm <- lm.fit(mm[okk, , drop=FALSE], y[okk]); dfq <- sum(okk) - ncol(mm)
       s2 <- sum(fm$residuals^2) / dfq; XtXi <- solve(crossprod(mm[okk, , drop=FALSE])); t <- fm$coefficients[j] / sqrt(s2 * XtXi[j, j])
       rows[[idx[q]]] <- data.frame(index=idx[q], domain=d, cohort=cohort, genera_present=ng, depth=depth, n=sum(okk), df=dfq, W=unname(t), p=2 * pt(-abs(unname(t)), dfq),
         r=unname(t) / sqrt(unname(t)^2 + dfq), status="ok") } }
   out <- do.call(rbind, rows); out$trait_term <- colnames(mm)[j]; out$analysis <- LATE_LABEL
   out$note <- "genus counts, all genera, rarefied per domain to the cohort minimum (100 rarefactions, indices averaged); two-sided"
+  if (Sys.getenv("A49") == "1") { out$definition <- c(bacterial_shannon_evenness="Shannon evenness H / ln S", bacterial_shannon="Shannon index H (natural log)",
+      archaeal_simpson="Simpson index (1 - D), not the source endpoint", archaeal_inverse_simpson="inverse Simpson 1 / D",
+      archaeal_simpson_evenness="Simpson evenness (1 / D) / S, as mothur simpsoneven (the source endpoint)")[out$index]
+    out$analysis <- paste0(LATE_LABEL, "; endpoint correction made after all results were seen (Amendment 49): archaeal Simpson evenness added") }
   wr(vals, file.path(od, paste0(cohort, "_diversity_values.tsv"))); wr(out, f)
   print(out[, c("index", "cohort", "genera_present", "depth", "n", "df", "W", "r", "status")], row.names=FALSE, digits=3)
 }

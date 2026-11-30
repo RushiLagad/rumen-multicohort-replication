@@ -1,6 +1,6 @@
-# Release contents (v1.0.4-submission)
+# Release contents (v1.0.6-submission)
 
-What the submitted version contains, where each part lives, and what is not deposited and why (draft 20, item 4). "Repository" means the git tag, which is also the repository archive on Zenodo (`rumen-multicohort-replication-v1.0.4-submission.tar.gz`). "Zenodo" means one of the four data archives in the same record; their paths are relative to the repository root. `docs/REPRODUCTION_CHECK.md` records a rebuild from a fresh clone and the four Zenodo archives in new environments.
+What the submitted version contains, where each part lives, and what is not deposited and why (draft 20, item 4; updated for v1.0.6, draft 23). "Repository" means the git tag, which is also the repository archive on Zenodo (`rumen-multicohort-replication-v1.0.6-submission.tar.gz`). v1.0.6 adds Amendment 49 (two corrections of the record: the published direction of T3 and the archaeal Simpson evenness endpoint), whose outputs are in `results/late_a49/`. "Zenodo" means one of the four data archives in the same record; their paths are relative to the repository root. `docs/REPRODUCTION_CHECK.md` records a rebuild from a fresh clone and the four Zenodo archives in new environments.
 
 ## 1. Analysis scripts
 
@@ -19,7 +19,7 @@ What the submitted version contains, where each part lives, and what is not depo
 | SILVA 138.1 genus count tables, Alberta, Difford (bacterial and archaeal) and Wallace 16S, and the Charolais 16S layer; methanogen clade counts for M1 | Repository, `profiles_16s/` |
 | Genus lineages used to build family and phylum tables | Repository, `results/replication/genus_lineage.tsv` (GTDB) and `results/16s/*/genus_lineage_silva.tsv` (SILVA) |
 | Per-animal design and phenotype tables, run tables and the Alberta overlap list | Repository, `harmonized/` |
-| Published targets and their mapping keys | Repository, `plan/target_keys.tsv` |
+| Published targets and their mapping keys | Repository, `plan/target_keys.tsv` (as corrected by Amendment 49; the file before the correction is `plan/target_keys_a48.tsv`) |
 | Sample map: every run in the five deposits, with its BioSample, the animal ID used in the phenotype tables, the count table and column it enters, and the reason when it was not analysed | Repository, `results/sample_map/sample_map.tsv` (script 148); `summary.tsv` gives the identifier each count table uses |
 | Read-processing record: fastp reports, host-removal logs, read accounting, Kraken 2 reports and Bracken outputs for the two shotgun cohorts | Zenodo, `read_qc_and_classification.tar.gz` |
 
@@ -56,15 +56,16 @@ What the submitted version contains, where each part lives, and what is not depo
 | ANCOM-BC2 Freedman-Lane p (Amendment 46) | Target values per permutation in `results/late_a46/ancombc2_fl/*_targets.tsv` (repository); full ANCOM-BC2 outputs per permutation | Repository and Zenodo, `late_a46_ancombc2_fl.tar.gz` |
 | CLR Freedman-Lane p (9,999 permutations; Amendment 46 and 48) | Not stored per permutation: regenerated exactly from the fixed seeds (461001 on) by `scripts/112_a46_effect_size.R` | Counts b and B in `results/late_a46/effect_size/cohort_estimates.tsv` |
 | Null-scan check (Amendment 47) and other late permutation results | Summaries per replicate | Repository, `results/late_a47/` and `results/late_*` |
+| Amendment 49 (T3 direction; Simpson evenness) | No permutation: direction-dependent tables rebuilt from the stored estimates; diversity indices recomputed from the same rarefactions (seed 20261111) | Repository, `results/late_a49/` (`changes.tsv` lists every value that changed) |
 
 ## 5. Source data for tables and figures
 
 | Item | Where |
 |---|---|
-| Every number in the manuscript with the result file it comes from | Repository, `results/manifest/` (`headline_numbers.tsv`, `table_numbers.tsv`, `draft17_numbers.tsv` to `draft20_numbers.tsv`), `results/late_a47/manifest_a47.tsv`, `results/late_a48/manifest_a48.tsv` |
+| Every number in the manuscript with the result file it comes from | Repository, `results/manifest/` (`headline_numbers.tsv`, `table_numbers.tsv`, `draft17_numbers.tsv` to `draft21_numbers.tsv`; `draft23_all_numbers.tsv` for the submitted text), `results/late_a47/manifest_a47.tsv`, `results/late_a48/manifest_a48.tsv` |
 | Figures 1, 2, 4, 5, Additional file 4 and the Table 4 data, with script and source for each | Repository, `results/figures_draft18/` and its `README.md` |
 | Figure 3 | Repository, `results/figures_manuscript/fig3_calibration.*` (script 103; reads `results/scan_null/` from Zenodo) |
-| Additional files 1 to 4 and their sources | Repository, `results/additional_files_draft18/` (scripts 141, 142, 144, 146) |
+| Additional files 1 to 4 and their sources | Repository, `results/additional_files_draft18/` (scripts 141, 142, 144, 146, and 149 for the Amendment 49 sheets) |
 
 ## 6. Not deposited
 

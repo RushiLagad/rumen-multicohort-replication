@@ -20,7 +20,10 @@ def add(set_, id_, target, trank, site, pheno, direction, coef, se, q, mrank, ks
 # 3.1 Li et al. 2019
 add('Li', 'T1', 'unnamed RF19 (text: RF16)', '16S clade', 'rumen', 'RFI', 'higher in L-RFI (ANG)', '', '', 0.045, '', [], 'untestable_by_design', 'Greengenes clade label; no genome-based counterpart')
 add('Li', 'T2', 'Firmicutes', 'phylum', 'rumen', 'RFI', 'higher in L-RFI (CHAR)', '', '', 0.042, 'P', keys('Firmicutes', 'P', ['Bacillota']), 'mapped', 'NCBI name now Bacillota; GTDB splits into Firmicutes + suffixed phyla, summed')
-add('Li', 'T3', 'Chloroflexi', 'phylum', 'rumen', 'RFI', 'not stated (CHAR)', '', '', 0.046, 'P', keys('Chloroflexota', 'P', ['Chloroflexi']), 'mapped', 'NCBI/GTDB name Chloroflexota')
+# Amendment 49 (2026-11-29, correction after all results were seen): T3 was transcribed as 'not stated (CHAR)'. Li et al. 2019 (Results, 'Differential
+# microbial taxonomic features between RFI groups') give Chloroflexi L-RFI 0.05 +/- 0.01% vs H-RFI 0.03 +/- 0.01%, P = 0.046, in CHAR steers: higher in L-RFI.
+# plan/target_keys.tsv was corrected by hand (this script needs inputs no longer on disk); the pre-correction file is plan/target_keys_a48.tsv.
+add('Li', 'T3', 'Chloroflexi', 'phylum', 'rumen', 'RFI', 'higher in L-RFI (CHAR)', '', '', 0.046, 'P', keys('Chloroflexota', 'P', ['Chloroflexi']), 'mapped', 'NCBI/GTDB name Chloroflexota')
 add('Li', 'T4', 'unclassified Methanomassiliicoccaceae', 'family', 'rumen', 'RFI', 'higher in H-RFI (CHAR)', '', '', 0.014, 'F', keys('Methanomassiliicoccaceae', 'F'), 'mapped', 'tested as the whole family; flagged a priori (few reference genomes)')
 add('Li', 'T5', 'Blautia', 'genus', 'rumen', 'RFI', 'higher in L-RFI (HYB)', '', '', 0.035, 'G', keys('Blautia', 'G'), 'mapped')
 add('Li', 'T6', 'Methanobrevibacter smithii', 'species', 'rumen', 'RFI', 'higher in L-RFI (HYB)', '', '', 0.040, 'S', skeys('Methanobrevibacter', 'smithii'), 'mapped', 'species-level sensitivity space')

@@ -1,16 +1,20 @@
 # Amendment 48: late analysis, run after all primary, late, Amendment 46 and Amendment 47 results were seen. Shared functions for 128 to 136.
 # Sourced after lib_a46.R and lib_a47.R (estimator, design, Freedman-Lane, unit loaders, mKH pooling and exclusion logic are reused unchanged).
 # Outputs only under results/late_a48/ (A48_OUT overrides the base, for test runs only); nothing is overwritten.
+# Amendment 49: with A49=1 (lib_a49.R) the base is results/late_a49/, inputs listed in scripts/a49_redirect.tsv come from there, the gate also needs Amendment 49,
+# and the claims of 48.1 are eight (T3 added: it has a published direction and two independent cohorts). Without A49 nothing here changes.
+source(file.path(sdir, "lib_a49.R"))
 A48_LABEL <- "late analysis, run after all primary, late, Amendment 46 and Amendment 47 results were seen (Amendment 48)"
 a48_gate <- function(root) {
   pl <- readLines(file.path(root, "plan", "ANALYSIS_PLAN.md")); stopifnot("commit Amendment 48 first" = any(grepl("^\\*\\*Amendment 48 \\(", pl)))
-  stopifnot("Amendment 48 never runs on shuffled data" = !nzchar(Sys.getenv("SHUFFLE_SEED"))) }
-a48_base <- function(root) { b <- Sys.getenv("A48_OUT"); if (nzchar(b)) { cat("NOTE: A48_OUT =", b, "(test run; not a result)\n"); b } else file.path(root, "results", "late_a48") }
+  stopifnot("Amendment 48 never runs on shuffled data" = !nzchar(Sys.getenv("SHUFFLE_SEED"))); if (a49_on()) a49_gate(root) }
+a48_base <- function(root) { b <- Sys.getenv("A48_OUT"); if (nzchar(b)) { cat("NOTE: A48_OUT =", b, "(test run; not a result)\n"); b } else if (a49_on()) a49_base(root) else file.path(root, "results", "late_a48") }
 a48_dir <- function(root, ...) { d <- file.path(a48_base(root), ...); dir.create(d, recursive=TRUE, showWarnings=FALSE); d }
 a48_fresh <- function(files) { ex <- files[file.exists(files)]; if (length(ex)) stop("output exists, Amendment 48 never overwrites: ", paste(ex, collapse=", ")) }
-a48_write <- function(x, f) { stopifnot("output exists" = !file.exists(f)); x$analysis <- A48_LABEL; tmp <- paste0(f, ".tmp", Sys.getpid())
+a48_write <- function(x, f) { stopifnot("output exists" = !file.exists(f)); x$analysis <- if (a49_on()) paste0(A48_LABEL, "; ", A49_LABEL) else A48_LABEL; tmp <- paste0(f, ".tmp", Sys.getpid())
   write.table(x, tmp, sep="\t", quote=FALSE, row.names=FALSE); invisible(file.rename(tmp, f)) }
 a48_seven <- c("T2", "T4", "T5", "T6", "N15", "S1", "M1")
+a48_claims <- function() if (a49_on()) c("T2", "T3", "T4", "T5", "T6", "N15", "S1", "M1") else a48_seven   # 48.1 claims; Amendment 49 adds T3
 
 # ---------------------------------------------------------------- CLR variants (48.5). zero: "pc" (pseudo-count pc) or "czm" (zCompositions::cmultRepl, CZM);
 # ref: R0 = non-target features after the 10% prevalence filter (= a46_clr), R1 = every filtered feature, R2 = non-target features present in >= 90% of animals.

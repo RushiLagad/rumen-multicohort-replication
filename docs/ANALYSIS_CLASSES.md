@@ -10,7 +10,7 @@ Classes (Amendment 48.10):
 
 Rescaled W (Amendment 37): each ANCOM-BC2 W is divided by the SD of its within-design permutation null when that SD exceeds 1, which corrects the spread of the null, not its shape. Labels use parametric p values of the rescaled W: the Student-t p on the residual df for a target in one cohort, including a leave-one-cohort-out analysis reduced to one cohort, and a REML random-effects z test on Fisher z for a target in two or more cohorts. Neither is an empirical permutation p; the empirical permutation p is reported beside them (Additional file 2).
 
-Results first became available as follows (from `docs/DEVIATIONS.md`): Nelore and Charolais RFI estimates, 2 November 2026; Alberta RFI, 3 November; methane, 6 November; rescaled RFI, 8 November; de novo scan, 9 November; farm, depth, second-estimator and Wallace RFI sensitivities, 10 November; late analyses (Amendments 44 to 46) from 11 November; Amendment 47 on 13 November; Amendment 48 on 17 November.
+Results first became available as follows (from `docs/DEVIATIONS.md`): Nelore and Charolais RFI estimates, 2 November 2026; Alberta RFI, 3 November; methane, 6 November; rescaled RFI, 8 November; de novo scan, 9 November; farm, depth, second-estimator and Wallace RFI sensitivities, 10 November; late analyses (Amendments 44 to 46) from 11 November; Amendment 47 on 13 November; Amendment 48 on 17 November. Amendment 49 (corrections of the record) on 29 November.
 
 | # | Analysis | Where reported | Amendment(s) | Committed | Relative to the affected results | Class |
 |-|------------|------|------|----|-------|------|
@@ -48,9 +48,12 @@ Results first became available as follows (from `docs/DEVIATIONS.md`): Nelore an
 | 32 | Minimum detectable r and attenuation scenarios (arithmetic); published-effect conversions (Additional file 2 only, not on the CLR scale) | Results; Discussion; Additional file 2 | 48.7 | 17 Nov | As 26 | Post hoc |
 | 33 | Mapping-confidence classes and MC1-only re-tabulation | Results; Additional file 1 | 48.8 | 17 Nov | As 26 | Post hoc |
 | 34 | Clade-ratio robustness grid and influence refits | Results; Additional file 2 | 48.9 | 17 Nov | As 26 | Post hoc |
+| 35 | Published direction of T3 Chloroflexi corrected (source transcription error); direction-dependent labels, categories, orientations and counts rebuilt without refits; the 48.1 claim table becomes eight claims | Table 4; Table 5; Fig. 2; Additional files 1, 2 and 4 | 49 | 29 Nov | After all results | Post hoc (correction of the record) |
+| 36 | Li et al. archaeal diversity endpoint corrected to Simpson evenness, (1/D) / S; BH over the four source endpoints, the Simpson index exploratory | Results; Additional files 2 and 3 | 49 | 29 Nov | After all results | Post hoc (correction of the record) |
 
 Notes.
 
 - The study expansion (Amendment 19) was written after the Nelore and Charolais RFI results and before any read or phenotype of a new cohort was downloaded. It is a departure from plan Section 12, listed in Additional file 3, and its analyses are classed as confirmatory for the new cohorts only (rows 5, 7).
 - Two post hoc amendments define parts of the primary analysis: the permutation-null rescaling of the feed efficiency arm (row 8, Amendment 37) and the all-animal Alberta analysis (row 5, Amendment 39). Both are reported beside the versions they replaced (Table 3). No target is labelled replicated in any version, confirmatory or post hoc.
 - Rows 24 to 34 are labelled in the manuscript and in their output files as late analyses, run after all primary results were seen.
+- Rows 35 and 36 (Amendment 49) correct two transcriptions of the Li et al. source made when the plan was written; they are labelled in their output files as corrections made after all results were seen. The 48.1 claim table (row 26) holds eight claims after row 35; the classifications before the correction are kept in the historical sheets of Additional files 1 and 2.

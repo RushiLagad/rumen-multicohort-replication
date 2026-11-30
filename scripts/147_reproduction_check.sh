@@ -8,6 +8,9 @@
 #     Additional files 1 to 4 (142);
 #  4. end to end from the processed inputs: Amendment 46 model-input dumps (21, 65, 81), per-cohort CLR estimates with Freedman-Lane p (112), the 48.1 seven-claim
 #     table and Table 4 patterns (128, written to WORK/out/late_a48 through A48_OUT); compared with the archived outputs;
+#     (the dumps, 112 and 128 run with plan/target_keys_a48.tsv in place, the keys those archived outputs were made with; the corrected keys are put back after);
+#  4b. Amendment 49 end to end (draft 23): 149 build, 128, 134, 141, 144, 146 with A49=1 and 149 diff, written to WORK/out/late_a49 through A49_OUT, and the
+#     diversity rerun (21 and 65 with LATE=diversity A49=1, then 107), regenerated in place; compared with the committed results/late_a49/;
 #  5. permutation-null SD, B and b/B of every rescaled W recomputed from the stored null fits (147_compare.py perm);
 #  6. WORK/REPRODUCTION_CHECK.md written from the record (copy it to docs/ and commit).
 set -uo pipefail
@@ -70,10 +73,10 @@ for f in seven_claims_p all_targets_p summary; do cmpa results/late_p_compare/$f
 for f in sample_map summary; do cmpa results/sample_map/$f.tsv "Sample map: deposit run to BioSample, animal and count-table column (148)"; done
 G="Figures 1 to 5 and Table 4 data"
 for f in fig1_study_design.svg fig1_study_design.png fig1_study_design.pdf fig2_forest_pooled.png fig2_forest_pooled.pdf fig4_clade_ratio.png fig4_clade_ratio.pdf \
-         fig5_dairy_effects.png fig5_dairy_effects.pdf af4_seven_claims.png af4_seven_claims.pdf table4_seven_claims.tsv; do cmpa results/figures_draft18/$f "$G"; done
+         fig5_dairy_effects.png fig5_dairy_effects.pdf af4_eight_claims.png af4_eight_claims.pdf table4_eight_claims.tsv; do cmpa results/figures_draft18/$f "$G"; done
 for f in fig3_calibration.png fig3_calibration.pdf; do cmpa results/figures_manuscript/$f "$G"; done
 G="Additional files 1 to 4"
-for f in Additional_file_1_targets.xlsx Additional_file_2_estimates.xlsx Additional_file_3_analysis_plan.docx Additional_file_4_seven_claims.pdf; do cmpa results/additional_files_draft18/$f "$G"; done
+for f in Additional_file_1_targets.xlsx Additional_file_2_estimates.xlsx Additional_file_3_analysis_plan.docx Additional_file_4_eight_claims.pdf; do cmpa results/additional_files_draft18/$f "$G"; done
 
 # ---- 4. end to end from the processed inputs (count tables and harmonized phenotypes)
 dump() { local t=$1 a="" c; case $t in
@@ -84,6 +87,7 @@ dump() { local t=$1 a="" c; case $t in
   echo "env $a A46=1 RUMEN_ROOT='$R' '$RR' $c"; }
 T="nelore_species nelore_genus nelore_family nelore_phylum charolais_mrna_species charolais_mrna_genus charolais_mrna_family charolais_mrna_phylum alberta_genus_all alberta_family_all difford_bact difford_arch wallace_prokaryotes wallace_prokaryotes_depth"
 D=""; for t in $T; do D="$D $(dump $t) &&"; done
+step keys_a48 "cp plan/target_keys.tsv '$WORK/target_keys_a49.tsv' && cp plan/target_keys_a48.tsv plan/target_keys.tsv" || exit 1   # keys of the archived A46 to A48 outputs
 step dumps_a46 "${D} env A48=1 TRAIT=ch4_dmi RUMEN_ROOT='$R' '$RR' scripts/81_estimate_methane.R wallace_prokaryotes real && ls work/a46_inputs/*.rds | wc -l"
 aside results/late_a46/effect_size
 step clr_estimates_112 "RUMEN_ROOT='$R' '$RR' scripts/112_a46_effect_size.R"
@@ -92,6 +96,29 @@ G="End to end from the processed inputs: per-cohort CLR estimates (112) and the 
 for f in cohort_estimates pooled exclusion_counts a37_perm_p_recomputed; do cmpa results/late_a46/effect_size/$f.tsv "$G"; done
 for f in seven_claims.tsv seven_pooled.tsv concordance.tsv secondary_matched.tsv counts_by_classification.tsv s1_yield.tsv fig_seven_claims.png fig_seven_claims.pdf; do
   cmpf "$WORK/out/late_a48/seven/$f" "$R/results/late_a48/seven/$f" "results/late_a48/seven/$f" "$G"; done
+
+step keys_a49 "cp '$WORK/target_keys_a49.tsv' plan/target_keys.tsv && git diff --quiet HEAD -- plan/target_keys.tsv" || exit 1        # corrected keys back (Amendment 49)
+
+# ---- 4b. Amendment 49 end to end (corrections of the record; draft 23)
+A9="$WORK/out/late_a49"; E9="A49_OUT='$A9' RUMEN_ROOT='$R'"
+step a49_build "$E9 '$RR' scripts/149_a49_direction.R build"
+step a49_claims_128 "A49=1 $E9 '$RR' scripts/128_a48_seven.R"
+step a49_power_134 "A49=1 $E9 '$RR' scripts/134_a48_power.R"
+step a49_ledger_141 "A49=1 A49_OUT='$A9' '$PY' scripts/141_a48_ledger.py '$R'"
+step a49_counts_144 "A49=1 A49_OUT='$A9' '$PY' scripts/144_a48_source_audit.py '$R'"
+step a49_p_146 "A49=1 A49_OUT='$A9' '$PY' scripts/146_p_compare.py '$R'"
+step a49_diff "$E9 '$RR' scripts/149_a49_direction.R diff"
+G="Amendment 49 end to end: direction-dependent tables rebuilt (149), eight claims (128), published effects (134), ledger and counts (141, 144), p values (146), change log (149 diff)"
+for f in a37/classification_all.tsv labels/labels_rfi.tsv labels/label_summary.tsv intervals/pooled_intervals.tsv intervals/exclusion_counts.tsv build_check.tsv \
+         eight/eight_claims.tsv eight/eight_pooled.tsv eight/concordance.tsv eight/secondary_matched.tsv eight/counts_by_classification.tsv eight/s1_yield.tsv eight/fig_eight_claims.png eight/fig_eight_claims.pdf \
+         power/mde_cohort.tsv power/mde_pooled.tsv power/published_effects.tsv power/attenuation.tsv ledger/evidence_ledger_a47.tsv ledger/evidence_ledger_a47_v2.tsv ledger/category_counts_v2.tsv \
+         p_compare/eight_claims_p.tsv p_compare/all_targets_p.tsv p_compare/summary.tsv changes.tsv changes_summary.tsv; do
+  cmpf "$A9/$f" "$R/results/late_a49/$f" "results/late_a49/$f" "$G"; done
+aside results/late_a49/diversity
+step a49_diversity "for u in 'scripts/21_estimate_targets.R nelore genus' 'scripts/21_estimate_targets.R charolais_mrna genus'; do env LATE=diversity LATE_SEEDS=real A49=1 RUMEN_ROOT='$R' '$RR' \$u || exit 1; done && env ALBERTA_ALL=1 LATE=diversity LATE_SEEDS=real A49=1 RUMEN_ROOT='$R' '$RR' scripts/65_estimate_alberta.R genus && env A49=1 RUMEN_ROOT='$R' '$RR' scripts/107_late_hedges_diversity.R"
+G="Amendment 49 end to end: archaeal Simpson evenness, rerun from the processed inputs (lib_late.R through 21 and 65, then 107)"
+for c in nelore charolais_mrna alberta_all; do for f in ${c}_diversity.tsv ${c}_diversity_values.tsv; do cmpa results/late_a49/diversity/$f "$G"; done; done
+cmpa results/late_a49/diversity/diversity_pooled.tsv "$G"
 
 # ---- 5. permutation nulls behind every rescaled W
 step permutation_nulls "'$PY' scripts/147_compare.py perm '$R' '$WORK/out/perm.tsv'"

@@ -13,14 +13,21 @@ no estimate, interval or label changes). Writes new files only, never overwrites
   results/late_a48/dairy/not_harmonized_sources.tsv  dairy/not_harmonized.tsv (48.3) with the entries filled from the source papers,
         Difford et al. 2018 PLoS Genet 14:e1007580 and Wallace et al. 2019 Sci Adv 5:eaav8391 (Materials and Methods, read 17 Nov 2026).
 Usage: 144_a48_source_audit.py [root]
+Amendment 49 (A49=1, after 141 with A49=1): T3 has its published direction, so it is a matched claim; writes only the ledger and the counts, to
+results/late_a49/ledger/ (the source audit and the dairy table do not depend on a direction and stay in results/late_a48/). The counts table gains
+the column after_49 beside draft_17 and after_48_11.
 """
-import os, sys
+import os, sys, importlib.util
 import pandas as pd
+_s = importlib.util.spec_from_file_location("lib_a49", os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib_a49.py")); a49 = importlib.util.module_from_spec(_s); _s.loader.exec_module(a49)
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/data/rumen_multicohort"; P = lambda *a: os.path.join(ROOT, *a)
 LABEL = "late analysis, run after all primary, late, Amendment 46 and Amendment 47 results were seen (Amendment 48.11 source audit, reporting only)"
 OUT = {"audit": P("results", "late_a48", "source_audit.tsv"), "ledger": P("results", "late_a48", "ledger", "evidence_ledger_a47_v2.tsv"),
        "counts": P("results", "late_a48", "ledger", "category_counts_v2.tsv"), "nh": P("results", "late_a48", "dairy", "not_harmonized_sources.tsv")}
+if a49.on():
+    a49.gate(ROOT); LABEL += "; " + a49.LABEL
+    OUT = {"ledger": a49.path_out(ROOT, "results/late_a48/ledger/evidence_ledger_a47_v2.tsv"), "counts": a49.path_out(ROOT, "results/late_a48/ledger/category_counts_v2.tsv")}
 ex = [f for f in OUT.values() if os.path.exists(f)]
 if ex: sys.exit(f"output exists, never overwritten: {ex}")
 rd = lambda f: pd.read_csv(P(f), sep="\t", dtype={"id": str})
@@ -54,7 +61,8 @@ AUD.insert(0, "rule", "Amendment 48.11 (committed 4c43bdec): a methane target is
 AUD["audited_by"] = "review chat, 17 Nov 2026 (SOURCE_AUDIT_48_11.md)"
 
 # ---------------- ledger v2
-L = rd("results/late_a48/ledger/evidence_ledger_a47.tsv"); assert len(L) == 38
+rdi = lambda f: pd.read_csv(a49.path_in(ROOT, f), sep="\t", dtype={"id": str})   # the original unless A49=1 lists a replacement
+L = rdi("results/late_a48/ledger/evidence_ledger_a47.tsv"); assert len(L) == 38
 n_valid = int((L.validation_statement == "validated").sum())
 L["validation_statement"] = L.validation_statement.replace({"validated": "met the Amendment 47 coverage rule"})
 L["method"] = L.method.str.replace("validated in Amendment 47", "which met the Amendment 47 coverage rule", regex=False)
@@ -79,7 +87,7 @@ for i, u in upd.items():
     m = L.id == i; assert m.sum() == 1, i
     for c, v in u.items(): L.loc[m, c] = v
 L["source_audit"] = L.id.map(lambda i: "Amendment 48.11 source audit (results/late_a48/source_audit.tsv)" if i in upd else "")
-assert L.drop(columns=["analysis"]).shape[1] == rd("results/late_a48/ledger/evidence_ledger_a47.tsv").drop(columns=["analysis"]).shape[1] + 2
+assert L.drop(columns=["analysis"]).shape[1] == rdi("results/late_a48/ledger/evidence_ledger_a47.tsv").drop(columns=["analysis"]).shape[1] + 2
 
 def kind(c):
     for k in ("Matched claim", "Published claim without direction", "Candidate taxon", "Cross-site transfer", "Cross-phenotype"):
@@ -87,7 +95,11 @@ def kind(c):
     raise ValueError(c)
 L["kind"] = L.evidence_category.map(kind)
 C = (L.groupby(["arm", "kind", "k_independent"]).size().unstack(fill_value=0).reindex(columns=[1, 2, 3], fill_value=0))
-C.columns = ["k = 1", "k = 2", "k = 3"]; C["Total"] = C.sum(axis=1); C = C.reset_index()
+C.columns = ["k = 1", "k = 2", "k = 3"]
+if a49.on():   # keep every row of the Amendment 48 table, with zeros where a kind no longer occurs (RFI published claims without direction)
+    o = rd("results/late_a48/ledger/category_counts_v2.tsv"); o = o[o["kind"].notna() & (o.arm != "All")]
+    C = C.reindex(C.index.union(pd.MultiIndex.from_frame(o[["arm", "kind"]])), fill_value=0)
+C["Total"] = C.sum(axis=1); C = C.reset_index()
 tot = pd.DataFrame([{"arm": "All", "kind": "", **{c: int(C[c].sum()) for c in ["k = 1", "k = 2", "k = 3", "Total"]}}])
 C = pd.concat([C, tot], ignore_index=True); C.insert(0, "table", "targets by kind of evidence and k (draft 18 Table 5)")
 mat = L[L.kind == "Matched claim"]
@@ -96,7 +108,12 @@ CNT = pd.DataFrame([
  ("matched with k = 1", 14, int((mat.k_independent == 1).sum())), ("other targets", 17, int(len(L) - len(mat))),
  ("cross-phenotype transfers (methane)", 7, int(((L.arm == "Methane") & (L.kind == "Cross-phenotype transfer")).sum()))],
  columns=["count", "draft_17", "after_48_11"])
-assert list(CNT.after_48_11) == [20, 6, 14, 18, 8], CNT
+if a49.on():   # the computed counts are the Amendment 49 counts; after_48_11 as committed in the Amendment 48 file
+    old = rd("results/late_a48/ledger/category_counts_v2.tsv"); old = old[old["count"].notna()].set_index("count")
+    CNT = CNT.rename(columns={"after_48_11": "after_49"}); CNT.insert(2, "after_48_11", CNT["count"].map(old.after_48_11).astype(int))
+    assert list(CNT.after_48_11) == [20, 6, 14, 18, 8] and list(CNT.after_49) == [21, 7, 14, 17, 8], CNT
+else:
+    assert list(CNT.after_48_11) == [20, 6, 14, 18, 8], CNT
 CNT.insert(0, "table", "matched-claim counts (SOURCE_AUDIT_48_11.md)")
 counts = pd.concat([C, CNT], ignore_index=True)
 
@@ -129,7 +146,11 @@ NH["source_difford"] = D18; NH["source_wallace"] = W19
 NH["note"] = "filled from the source papers for draft 18 (Amendment 48.3 'not harmonizable'); tabulated, not modelled"
 NH = NH.drop(columns=["analysis"])
 
-write(AUD, OUT["audit"]); write(L.drop(columns=["kind", "analysis"]), OUT["ledger"]); write(counts, OUT["counts"]); write(NH, OUT["nh"])
-print(f"wrote {OUT['audit']} ({len(AUD)} rows)"); print(f"wrote {OUT['ledger']}: S1 reclassed; M1, M2, S1 sources from the audit; 'validated' replaced in {n_valid} rows")
-print(f"wrote {OUT['counts']}"); print(C.drop(columns=["table"]).to_string(index=False)); print(CNT.drop(columns=["table"]).to_string(index=False))
-print(f"wrote {OUT['nh']} ({len(NH)} items)")
+if a49.on():
+    os.makedirs(os.path.dirname(OUT["ledger"]), exist_ok=True); write(L.drop(columns=["kind", "analysis"]), OUT["ledger"]); write(counts, OUT["counts"])
+    print(f"wrote {OUT['ledger']} and {OUT['counts']} (Amendment 49)"); print(C.drop(columns=["table"]).to_string(index=False)); print(CNT.drop(columns=["table"]).to_string(index=False))
+else:
+    write(AUD, OUT["audit"]); write(L.drop(columns=["kind", "analysis"]), OUT["ledger"]); write(counts, OUT["counts"]); write(NH, OUT["nh"])
+    print(f"wrote {OUT['audit']} ({len(AUD)} rows)"); print(f"wrote {OUT['ledger']}: S1 reclassed; M1, M2, S1 sources from the audit; 'validated' replaced in {n_valid} rows")
+    print(f"wrote {OUT['counts']}"); print(C.drop(columns=["table"]).to_string(index=False)); print(CNT.drop(columns=["table"]).to_string(index=False))
+    print(f"wrote {OUT['nh']} ({len(NH)} items)")

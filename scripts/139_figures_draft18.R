@@ -9,17 +9,24 @@
 #   fig5_dairy_effects   Fig. 5, redrawn from 48.3 (results/late_a48/dairy/genera.tsv): Wallace vs Difford CLR partial r with 95% intervals on the
 #                        harmonized genus set; a, CH4; b, days in milk (the positive control on the same pipeline). rho is descriptive; draft 19 shows
 #                        no bootstrap interval (the genus bootstrap does not preserve dependence through shared animals and the CLR reference).
-#   af4_seven_claims     Additional file 4: the 48.1 forest plot (per-cohort CLR and calibrated ANCOM-BC2, mKH pooled), house style; patterns in
+#   af4_eight_claims     Additional file 4 (af4_seven_claims before draft 23): the 48.1 forest plot (per-cohort CLR and calibrated ANCOM-BC2, mKH pooled), house style; patterns in
 #                        the words of Table 4 (draft 19).
-#   table4_seven_claims.tsv  Table 4 data from 48.1.
+#   table4_eight_claims.tsv  Table 4 data from 48.1 (table4_seven_claims.tsv before draft 23).
+# Draft 23 (Amendment 49, correction after all results were seen; reporting only): Fig. 2 and the claims figure and table read the Amendment 49 files
+# (results/late_a49/: T3 has its published direction, so it is oriented and drawn as directional in Fig. 2 and the claims are eight); Fig. 2 annotations
+# at 6.8 pt (2.4 mm) or more, off-scale arrows kept; the claims figure is af4_eight_claims and the table data table4_eight_claims.tsv; in the claims figure
+# the second estimator is labelled per row (M1, the clade ratio, uses the calibrated primary linear model of the log ratio, not ANCOM-BC2).
 # Run: Rscript scripts/139_figures_draft18.R   (rumen-r env). 170 mm wide, PNG at 300 dpi, no in-image title or source line.
 suppressMessages({ library(ggplot2); library(dplyr); library(patchwork) })
 root <- Sys.getenv("RUMEN_ROOT", "/data/rumen_multicohort"); od <- file.path(root, "results", "figures_draft18")
 H2 <- as.numeric(Sys.getenv("FIG2_H_MM", "150"))
-outs <- file.path(od, c(paste0(rep(c("fig2_forest_pooled", "fig4_clade_ratio", "fig5_dairy_effects", "af4_seven_claims"), each=2), c(".pdf", ".png")), "table4_seven_claims.tsv"))
+outs <- file.path(od, c(paste0(rep(c("fig2_forest_pooled", "fig4_clade_ratio", "fig5_dairy_effects", "af4_eight_claims"), each=2), c(".pdf", ".png")), "table4_eight_claims.tsv"))
 if (any(file.exists(outs))) stop("output exists, never overwritten: ", paste(outs[file.exists(outs)], collapse=", "))
 dir.create(od, showWarnings=FALSE, recursive=TRUE)
 rd <- function(...) read.delim(file.path(root, ...), check.names=FALSE, stringsAsFactors=FALSE, quote="")
+A49 <- Sys.getenv("A49_OUT", file.path(root, "results", "late_a49"))   # Amendment 49 files (A49_OUT only in the reproduction check)
+ra <- function(...) read.delim(file.path(A49, ...), check.names=FALSE, stringsAsFactors=FALSE, quote="")
+FS <- 2.4   # annotation text, mm (6.8 pt); draft 23 item 4
 ink <- "#0b0b0b"; ink2 <- "#52514e"; muted <- "#898781"; grid <- "#e1e0d9"; bg <- "#fcfcfb"; blue <- "#104281"; blue2 <- "#6da7ec"; grey <- "#b4b2a9"; orange <- "#c76a1d"
 theme_f <- theme_minimal(base_size=8.5) + theme(
   text = element_text(colour=ink), axis.text = element_text(colour=ink2), axis.title = element_text(colour=ink2, size=8),
@@ -41,7 +48,7 @@ lab_expr <- function(id, target, dag=FALSE, sep="  ") {
   paste0(q(paste0(id, sep)), "*italic(", q(target), ")") }
 
 # ================= Fig. 2 (as 102, compact layout)
-p <- rd("results", "late_a47", "intervals", "pooled_intervals.tsv"); p <- p[p$version == "primary", ]
+p <- ra("intervals", "pooled_intervals.tsv"); p <- p[p$version == "primary", ]; stopifnot(p$published_dir[p$id == "T3"] == -1)
 cm <- readLines(file.path(root, "results", "late_a47", "intervals", "chosen_method.txt"))
 stopifnot(cm[length(cm)] == "mkh", any(grepl("validated: yes", cm, fixed=TRUE)), sum(p$arm == "RFI") == 27, sum(p$arm == "Methane") == 11)
 p$lo <- p$lo_mkh; p$hi <- p$hi_mkh; p$excl_r30 <- p$excl_30_mkh; p$excl_r15 <- p$excl_15_mkh
@@ -66,12 +73,12 @@ panel2 <- function(a, title, first, last) {
     geom_errorbarh(aes(xmin=xlp, xmax=xhp, colour=verdict), height=0, linewidth=0.95) +
     geom_segment(data=filter(s, over_hi), aes(x=XL[2] - 0.04, xend=XL[2], y=lab, yend=lab, colour=verdict), linewidth=0.95, arrow=arrow(length=unit(2.8, "pt"), type="closed"), show.legend=FALSE) +
     geom_segment(data=filter(s, over_lo), aes(x=XL[1] + 0.04, xend=XL[1], y=lab, yend=lab, colour=verdict), linewidth=0.95, arrow=arrow(length=unit(2.8, "pt"), type="closed"), show.legend=FALSE) +
-    geom_text(data=filter(s, over_hi), aes(x=XL[2] - 0.01, label=mnum(xh)), hjust=1, vjust=-0.45, size=1.95, colour=ink2) +
-    geom_text(data=filter(s, over_lo), aes(x=XL[1] + 0.01, label=mnum(xl)), hjust=0, vjust=-0.45, size=1.95, colour=ink2) +
+    geom_text(data=filter(s, over_hi), aes(x=XL[2] - 0.01, label=mnum(xh)), hjust=1, vjust=-0.35, size=FS, colour=ink2) +
+    geom_text(data=filter(s, over_lo), aes(x=XL[1] + 0.01, label=mnum(xl)), hjust=0, vjust=-0.35, size=FS, colour=ink2) +
     geom_point(aes(colour=verdict, shape=directional), size=1.6, stroke=0.6, fill=bg) +
-    geom_text(aes(x=xt, label=pub), hjust=0, size=2.3, colour=ink2) + geom_text(aes(x=xt + 0.30, label=k), hjust=1, size=2.3, colour=ink2) +
-    { if (first) annotate("text", x=c(xt, xt + 0.30), y=Inf, label=c("Published", "k"), hjust=c(0, 1), vjust=-0.6, size=2.3, fontface="bold", colour=ink2) } +
-    { if (first) annotate("text", x=c(0.225, 0.45), y=Inf, label=c("0.15–\n0.30", "r ≥ 0.30\nbenchmark"), vjust=-0.25, size=2.2, colour=ink2, lineheight=0.85) } +
+    geom_text(aes(x=xt, label=pub), hjust=0, size=FS, colour=ink2) + geom_text(aes(x=xt + 0.30, label=k), hjust=1, size=FS, colour=ink2) +
+    { if (first) annotate("text", x=c(xt, xt + 0.30), y=Inf, label=c("Published", "k"), hjust=c(0, 1), vjust=-0.6, size=FS, fontface="bold", colour=ink2) } +
+    { if (first) annotate("text", x=c(0.225, 0.45), y=Inf, label=c("0.15–\n0.30", "r ≥ 0.30\nbenchmark"), vjust=-0.25, size=FS, colour=ink2, lineheight=0.85) } +
     scale_colour_manual(values=vcol, limits=cat_lv, drop=FALSE,
       labels=c("Excludes any effect in\nthe published direction", "Excludes\nr ≥ 0.15", "Excludes\nr ≥ 0.30", "Not resolved: r = 0.30\ninside the interval")) +
     scale_shape_manual(values=c(`TRUE`=16, `FALSE`=21), guide="none") +
@@ -125,38 +132,41 @@ f5 <- (gp("CH4", "a  Methane (g per day)", "CH4") | gp("days in milk (positive c
   plot_layout(guides="collect") & theme(legend.position="top")
 save2(f5, "fig5_dairy_effects", W170, 105 / 25.4)
 
-# ================= Additional file 4 and Table 4 (48.1)
-S7 <- rd("results", "late_a48", "seven", "seven_claims.tsv"); P7 <- rd("results", "late_a48", "seven", "seven_pooled.tsv")
-ord <- c("T2", "T4", "T5", "T6", "N15", "S1", "M1"); stopifnot(setequal(P7$id, ord), nrow(S7) == 14)
+# ================= Additional file 4 and Table 4 (48.1, eight claims after Amendment 49)
+S7 <- ra("eight", "eight_claims.tsv"); P7 <- ra("eight", "eight_pooled.tsv")
+ord <- c("T2", "T3", "T4", "T5", "T6", "N15", "S1", "M1"); stopifnot(setequal(P7$id, ord), nrow(S7) == 16)
 long <- rbind(
   transmute(S7, id, cohort=COH[cohort], est="CLR", r=r_clr * published_dir, lo=lo_clr, hi=hi_clr, dir=published_dir),
-  transmute(S7, id, cohort=COH[cohort], est="Calibrated ANCOM-BC2", r=r_ancombc2 * published_dir, lo=lo_ancombc2, hi=hi_ancombc2, dir=published_dir))
+  transmute(S7, id, cohort=COH[cohort], est="Calibrated primary", r=r_ancombc2 * published_dir, lo=lo_ancombc2, hi=hi_ancombc2, dir=published_dir))
 long <- long %>% mutate(xl=pmin(lo * dir, hi * dir), xh=pmax(lo * dir, hi * dir))
 pool <- P7 %>% transmute(id, cohort="Pooled (modified Knapp-Hartung, CLR)", est="Pooled", r=r_mkh * published_dir, xl=pmin(lo_mkh * published_dir, hi_mkh * published_dir), xh=pmax(lo_mkh * published_dir, hi_mkh * published_dir))
 L <- bind_rows(long %>% select(id, cohort, est, r, xl, xh), pool)
 PATW <- c(A="one cohort", B="against", C="bounded", D="discordant", E="inconclusive")   # the words of Table 4 (draft 19: no letter codes)
-pat <- setNames(sprintf("CLR %s; ANCOM-BC2 %s", PATW[substr(P7$pattern_clr, 1, 1)], PATW[substr(P7$pattern_ancombc2, 1, 1)]), P7$id)
+pat <- setNames(sprintf("CLR %s; %s %s", PATW[substr(P7$pattern_clr, 1, 1)], ifelse(P7$id == "M1", "log-ratio LM", "ANCOM-BC2"), PATW[substr(P7$pattern_ancombc2, 1, 1)]), P7$id)
 tgt <- setNames(P7$target, P7$id)
 L$claim <- factor(L$id, ord)
-L$row <- ifelse(L$est == "Pooled", "Pooled, modified Knapp-Hartung (CLR)", paste0(L$cohort, ", ", ifelse(L$est == "CLR", "CLR", "ANCOM-BC2")))
-L$est <- factor(L$est, c("CLR", "Calibrated ANCOM-BC2", "Pooled"))
+# the second estimator per row: calibrated ANCOM-BC2, except M1 (a log ratio of two clades), whose primary model is the calibrated linear model of the log ratio
+L$row <- ifelse(L$est == "Pooled", "Pooled, modified Knapp-Hartung (CLR)", paste0(L$cohort, ", ", ifelse(L$est == "CLR", "CLR", ifelse(L$id == "M1", "log-ratio linear model", "ANCOM-BC2"))))
+L$est <- factor(L$est, c("CLR", "Calibrated primary", "Pooled"))
 L <- L %>% mutate(co=match(cohort, c("Nelore", "Charolais", "Alberta", "Difford", "Wallace", "Pooled (modified Knapp-Hartung, CLR)"))) %>% arrange(claim, co, est)
-lv <- c(as.vector(t(outer(c("Nelore", "Charolais", "Alberta", "Difford", "Wallace"), c("CLR", "ANCOM-BC2"), paste, sep=", "))), "Pooled, modified Knapp-Hartung (CLR)")
+lv <- c(as.vector(t(outer(c("Nelore", "Charolais", "Alberta", "Difford", "Wallace"), c("CLR", "ANCOM-BC2", "log-ratio linear model"), paste, sep=", "))), "Pooled, modified Knapp-Hartung (CLR)")
 stopifnot(all(L$row %in% lv)); L$row <- factor(L$row, rev(lv))
 strip_lab <- function(ids) sapply(ids, function(i) paste0(lab_expr(i, tgt[[i]], sep="  "), "*", q(paste0("   pattern: ", pat[[i]]))))
 L$claim_e <- factor(strip_lab(as.character(L$claim)), strip_lab(ord))
 stopifnot(all(table(L$claim) == 5))
+EL <- c("CLR", "Calibrated ANCOM-BC2 (M1: calibrated linear model of the log ratio)", "Pooled, modified Knapp-Hartung")
 pa <- ggplot(L, aes(r, row)) +
   annotate("rect", xmin=0.15, xmax=0.30, ymin=-Inf, ymax=Inf, fill="#f0efec") + annotate("rect", xmin=0.30, xmax=1, ymin=-Inf, ymax=Inf, fill="#e4e2dc") +
   geom_vline(xintercept=0, colour=ink2, linetype="22", linewidth=0.35) +
   geom_errorbarh(aes(xmin=xl, xmax=xh, colour=est), height=0, linewidth=0.8) + geom_point(aes(colour=est, shape=est), size=1.7, fill=bg, stroke=0.7) +
   facet_wrap(~claim_e, ncol=1, scales="free_y", labeller=label_parsed) +
   scale_x_continuous(limits=c(-1, 1), breaks=seq(-1, 1, 0.25), labels=function(b) mnum(b, "%.2f"), expand=expansion(0)) +
-  scale_colour_manual(values=c("CLR"=blue, "Calibrated ANCOM-BC2"=orange, "Pooled"=ink), labels=c("CLR", "Calibrated ANCOM-BC2", "Pooled, modified Knapp-Hartung")) +
-  scale_shape_manual(values=c("CLR"=16, "Calibrated ANCOM-BC2"=17, "Pooled"=23), labels=c("CLR", "Calibrated ANCOM-BC2", "Pooled, modified Knapp-Hartung")) +
+  scale_colour_manual(values=c("CLR"=blue, "Calibrated primary"=orange, "Pooled"=ink), labels=EL) +
+  scale_shape_manual(values=c("CLR"=16, "Calibrated primary"=17, "Pooled"=23), labels=EL) +
   labs(x="Partial r, oriented so positive = the published direction (95% intervals)", y=NULL) +
-  theme_f + theme(panel.grid.major.y=element_blank(), strip.text=element_text(hjust=0, size=7.4, colour=ink), panel.spacing=unit(6, "pt"), axis.text.y=element_text(size=7), plot.margin=margin(5.5, 14, 5.5, 5.5))
-save2(pa, "af4_seven_claims", W170, 215 / 25.4)
+  theme_f + theme(panel.grid.major.y=element_blank(), strip.text=element_text(hjust=0, size=7.4, colour=ink), panel.spacing=unit(6, "pt"), axis.text.y=element_text(size=7), plot.margin=margin(5.5, 14, 5.5, 5.5)) +
+  guides(colour=guide_legend(ncol=1), shape=guide_legend(ncol=1))
+save2(pa, "af4_eight_claims", W170, 225 / 25.4)
 
 T4 <- P7 %>% transmute(id, target, arm, published_direction=ifelse(published_dir > 0, "higher", "lower"), k, cohorts=gsub(";", ", ", sapply(strsplit(cohorts, ";"), function(v) paste(COH[v], collapse=";"))),
   pooled_r_mkh=round(r_mkh, 3), pooled_ci_mkh=sprintf("%s to %s", mnum(lo_mkh, "%.3f"), mnum(hi_mkh, "%.3f")), tau_hat=round(tau_hat, 3), I2=round(I2, 1),
@@ -167,6 +177,7 @@ per <- S7 %>% group_by(id) %>% summarise(per_cohort_clr=paste(sprintf("%s %s (%s
   per_cohort_ancombc2=paste(sprintf("%s %s (%s to %s; perm p %s)", COH[cohort], mnum(r_ancombc2, "%.3f"), mnum(lo_ancombc2, "%.3f"), mnum(hi_ancombc2, "%.3f"), pfmt((round(p_perm_ancombc2 * 200) + 1) / 201)), collapse="; "),
   mde_80=paste(sprintf("%s %.3f", COH[cohort], mde_80), collapse="; "), .groups="drop")
 T4 <- left_join(T4, per, by="id"); T4 <- T4[match(ord, T4$id), ]
-T4$analysis <- "late analysis, run after all primary, late, Amendment 46 and Amendment 47 results were seen (Amendment 48.1)"
-write.table(T4, file.path(od, "table4_seven_claims.tsv"), sep="\t", quote=FALSE, row.names=FALSE); cat("wrote table4_seven_claims.tsv\n")
+T4$second_estimator <- ifelse(T4$id == "M1", "calibrated primary linear model of the log ratio", "calibrated ANCOM-BC2")
+T4$analysis <- "late analysis, run after all primary, late, Amendment 46 and Amendment 47 results were seen (Amendment 48.1); T3 direction corrected (Amendment 49)"
+write.table(T4, file.path(od, "table4_eight_claims.tsv"), sep="\t", quote=FALSE, row.names=FALSE); cat("wrote table4_eight_claims.tsv\n")
 cat("== Fig. 4\n"); print(M[, c("row", "r", "lo", "hi", "p")], digits=3, row.names=FALSE)

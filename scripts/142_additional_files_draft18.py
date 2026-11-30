@@ -20,6 +20,13 @@ Draft 20 (reporting only, no new fit): the 'A48 seven claims, per cohort' sheet 
 Draft 21 (reporting only): the same sheet adds the Student-t p of the rescaled W on the residual df (p_t_ancombc2, the p the labels use for a
   target in one cohort) and its agreement with the empirical p; notes 48.2(a) and 48.2(b) corrected; the Amendment 46 and 47 notes mark the
   amendments' review wording as historical.
+Draft 23 (Amendment 49, corrections made after all results were seen; reporting only): Additional file 1 'Evidence ledger' and Additional file 2 take
+  the Amendment 49 files (results/late_a49/: T3 Chloroflexi has its published direction, so it is a matched claim and the eighth displayed claim); the
+  Amendment 48 ledger is kept as 'Ledger A48 (historical)' and the sheets made before Amendment 49 keep T3 as it was then recorded; 'A49 changes' lists
+  every value that changed. The 48.1 sheets become 'A49 eight claims ...'; 'A49 counts' labels each row by the classification that produced it (S1 matched
+  or transfer; T3 without or with direction) and marks the final row. 'A49 diversity' adds the archaeal Simpson evenness (the source endpoint). Additional
+  file 4 is the eight-claim figure (results/figures_draft18/af4_eight_claims.pdf). Run 149 build, 128, 134, 141, 144, 146 (A49=1), 149 diff, the diversity
+  rerun (105 and 107 with A49=1) and 139 first.
 Usage: 142_additional_files_draft18.py [root]   (needs pandoc >= 2.11, openpyxl; imports write_book from scripts/104_additional_files.py)
 """
 import os, re, sys, shutil, subprocess, tempfile, zipfile, importlib.util
@@ -30,18 +37,21 @@ os.environ["RUMEN_ROOT"] = ROOT
 spec = importlib.util.spec_from_file_location("af104", P("scripts", "104_additional_files.py")); af104 = importlib.util.module_from_spec(spec); spec.loader.exec_module(af104)
 OD = P("results", "additional_files_draft18"); D17 = P("results", "additional_files")
 OUT = {k: os.path.join(OD, f) for k, f in {1: "Additional_file_1_targets.xlsx", 2: "Additional_file_2_estimates.xlsx",
-       3: "Additional_file_3_analysis_plan.docx", 4: "Additional_file_4_seven_claims.pdf"}.items()}
+       3: "Additional_file_3_analysis_plan.docx", 4: "Additional_file_4_eight_claims.pdf"}.items()}
 ex = [f for f in OUT.values() if os.path.exists(f)]
 if ex: sys.exit(f"output exists, never overwritten: {ex}")
 os.makedirs(OD, exist_ok=True)
 rd = lambda f: pd.read_csv(P(f), sep="\t", dtype={"id": str})
-A48 = "results/late_a48"
+A48 = "results/late_a48"; A49 = os.environ.get("A49_OUT") or P("results", "late_a49")   # A49_OUT only in the reproduction check
+ra = lambda f: pd.read_csv(os.path.join(A49, f), sep="\t", dtype={"id": str})
+for f in ("changes.tsv", "ledger/evidence_ledger_a47_v2.tsv", "eight/eight_claims.tsv", "p_compare/eight_claims_p.tsv", "diversity/diversity_pooled.tsv"):
+    if not os.path.exists(os.path.join(A49, f)): sys.exit(f"missing {os.path.join(A49, f)}: run the Amendment 49 steps first")
 COH = {"nelore": "Nelore", "charolais_mrna": "Charolais", "alberta_all": "Alberta", "difford": "Difford", "wallace": "Wallace"}
 
 # ---------------------------------------------------------------- Additional file 1
 b1 = pd.read_excel(os.path.join(D17, "Additional_file_1_targets.xlsx"), sheet_name=None, dtype={"ID": str, "id": str})
 assert list(b1) == ["Notes", "Targets", "Evidence ledger", "Overlap audit"], list(b1)
-led = rd(f"{A48}/ledger/evidence_ledger_a47_v2.tsv"); mc = rd(f"{A48}/mapping/mapping_classes.tsv"); aud = rd(f"{A48}/source_audit.tsv")
+led = ra("ledger/evidence_ledger_a47_v2.tsv"); led48 = rd(f"{A48}/ledger/evidence_ledger_a47_v2.tsv"); mc = rd(f"{A48}/mapping/mapping_classes.tsv"); aud = rd(f"{A48}/source_audit.tsv")
 assert len(led) == 38 and len(mc) == 61
 T = b1["Targets"].copy()
 cls = mc.assign(c=mc.cohort.map(COH)).groupby("id").apply(lambda x: "; ".join(f"{c} {k}" for c, k in zip(x.c, x["class"])), include_groups=False)
@@ -49,6 +59,8 @@ T.insert(T.columns.get_loc("Target") + 1, "Mapping confidence (48.8)", T["ID"].m
 for i in ("M1", "M2", "S1"):   # 48.11 source audit: the ledger's source and phenotype for these three
     m = T["ID"] == i; assert m.sum() == 1, i; r = led[led.id == i].iloc[0]
     T.loc[m, "Source"] = r.source; T.loc[m, "Published trait"] = r.source_phenotype
+m = T["ID"] == "T3"; assert m.sum() == 1 and T.loc[m, "Published direction"].item() == "not stated (CHAR)"   # Amendment 49
+T.loc[m, "Published direction"] = "higher in L-RFI (CHAR) [Amendment 49; recorded before as 'not stated (CHAR)']"
 M = mc.assign(cohort=mc.cohort.map(COH).fillna(mc.cohort))[["id", "target", "arm", "cohort", "rank", "class", "basis", "charolais_mrna_vs_16s_spearman", "analysis"]]
 n1 = b1["Notes"].copy()
 n1.loc[n1.Item == "Evidence ledger", "Description"] = ("One row per testable target (27 RFI, 11 methane), rebuilt for draft 18 from the final Amendment 47 results (script 141): "
@@ -59,6 +71,13 @@ n1.loc[n1.Item == "Evidence ledger", "Description"] = ("One row per testable tar
     "the 48.11 source audit (S1 Sharpea is a cross-phenotype and cross-host transfer: a methane-yield claim in sheep tested against daily output in cows; "
     "M1 and M2 keep the matched class, flagged because the source contrast was a group or cluster comparison). 'met the Amendment 47 coverage rule' marks "
     "pooled intervals whose procedure met the coverage rule of Amendment 47. Late analysis, run after all primary results were seen.")
+n1.loc[n1.Item == "Evidence ledger", "Description"] += (" Draft 23 (Amendment 49, a correction made after all results were seen): T3 Chloroflexi has its published direction "
+    "(Li et al. 2019: higher in low-RFI Charolais steers, P = 0.046), so it is a matched claim; its label, orientation and exclusion statements follow from "
+    "that direction (results/late_a49/ledger/evidence_ledger_a47_v2.tsv, scripts 141 and 144 with A49=1). No estimate or interval changed.")
+n1 = pd.concat([n1, pd.DataFrame({"Item": ["Targets, T3 (Amendment 49)", "Ledger A48 (historical)"], "Description": [
+    "The published direction of T3 was transcribed as 'not stated (CHAR)' when the plan was written; Amendment 49 corrects it to 'higher in L-RFI (CHAR)' "
+    "from the source sentence. plan/target_keys_a48.tsv keeps the file as it was before the correction.",
+    "The Amendment 48 ledger (draft 18 to draft 22), with T3 as a published claim without direction, kept for the record."]})], ignore_index=True)
 n1 = pd.concat([n1, pd.DataFrame({"Item": ["Ledger A46 (historical)", "Mapping confidence", "Mapping confidence (Targets)", "Source audit"], "Description": [
     "The Amendment 46 ledger (script 118) as published with draft 17, kept for the record. Its intervals (HKSJ) are superseded by the Amendment 47 "
     "modified Knapp-Hartung intervals in 'Evidence ledger'.",
@@ -70,10 +89,10 @@ n1 = pd.concat([n1, pd.DataFrame({"Item": ["Ledger A46 (historical)", "Mapping c
     "Amendment 48.11 source audit of the methane claims (results/late_a48/source_audit.tsv): per source, host and n, contrast, phenotype and units, "
     "direction and class. Rule: a methane target is a matched claim only if a source independent of the test cohort reports it in cattle for daily "
     "output with a stated direction. Only S1 changes class; labels, estimates and intervals are unchanged."]})], ignore_index=True)
-S1 = ["Notes", "Targets", "Evidence ledger", "Ledger A46 (historical)", "Overlap audit", "Mapping confidence", "Source audit"]; assert all(len(n) <= 31 for n in S1)
-af104.write_book(OUT[1], [("Notes", n1), ("Targets", T), ("Evidence ledger", led), ("Ledger A46 (historical)", b1["Evidence ledger"]),
+S1 = ["Notes", "Targets", "Evidence ledger", "Ledger A48 (historical)", "Ledger A46 (historical)", "Overlap audit", "Mapping confidence", "Source audit"]; assert all(len(n) <= 31 for n in S1)
+af104.write_book(OUT[1], [("Notes", n1), ("Targets", T), ("Evidence ledger", led), ("Ledger A48 (historical)", led48), ("Ledger A46 (historical)", b1["Evidence ledger"]),
                           ("Overlap audit", b1["Overlap audit"]), ("Mapping confidence", M), ("Source audit", aud)],
-                 {"Targets": 4, "Evidence ledger": 3, "Ledger A46 (historical)": 3, "Overlap audit": 3, "Mapping confidence": 2, "Source audit": 3})
+                 {"Targets": 4, "Evidence ledger": 3, "Ledger A48 (historical)": 3, "Ledger A46 (historical)": 3, "Overlap audit": 3, "Mapping confidence": 2, "Source audit": 3})
 print("wrote", OUT[1])
 
 # ---------------------------------------------------------------- Additional file 2
@@ -88,34 +107,36 @@ ag = rd(f"{A48}/dairy/agreement.tsv")
 ag["bootstrap"] = ag.bootstrap.str.replace(r"^(\d+) genus resamples, seed (\d+)$", r"genus resampling (\1 resamples, seed \2); descriptive only; does not preserve dependence through shared animals and CLR reference", regex=True)
 assert ag.bootstrap.str.contains("does not preserve dependence").all()
 ag = ag.rename(columns={"rho_lo": "rho_lo (genus resampling; descriptive only)", "rho_hi": "rho_hi (genus resampling; descriptive only)", "p_sign_binom": f"p_sign_binom ({DESC})"})
-cc = rd(f"{A48}/seven/concordance.tsv").rename(columns={"p_binom": f"p_binom ({DESC})"})
+cc = ra("eight/concordance.tsv").rename(columns={"p_binom": f"p_binom ({DESC})"})
 at = rd(f"{A48}/power/attenuation.tsv")
 at["note"] = ("hypothetical reliability scenarios: true r = observed r / sqrt(trait x feature reliability), capped at 1; reliabilities 0.5, 0.7, 0.9 are "
               "assumed values, not estimates; the Charolais GTDB vs SILVA correlation (Amendment 45) is not a measure of feature reliability")
-pe = rd(f"{A48}/power/published_effects.tsv")
+pe = ra("power/published_effects.tsv")
 pe.insert(len(pe.columns) - 1, "use", "not on the CLR scale (Li et al.: extreme-group r from a p value; Nelore: coefficient/SE with an assumed df); not compared with the CLR intervals in the manuscript")
 nh = rd(f"{A48}/dairy/not_harmonized_sources.tsv")
 # draft 20 (reporting only): parametric p of the rescaled W beside the empirical permutation p (script 146)
-pcf = P("results", "late_p_compare", "seven_claims_p.tsv")
-if not os.path.exists(pcf): sys.exit(f"missing {pcf}: run scripts/146_p_compare.py first")
-s7 = rd(f"{A48}/seven/seven_claims.tsv"); pc = pd.read_csv(pcf, sep="\t", dtype={"id": str})
+pcf = os.path.join(A49, "p_compare", "eight_claims_p.tsv")
+s7 = ra("eight/eight_claims.tsv"); pc = pd.read_csv(pcf, sep="\t", dtype={"id": str})
 s7 = s7.merge(pc[["id", "cohort", "B", "p_param_ancombc2", "p_perm_emp_ancombc2", "agree_at_0.05", "p_t_ancombc2", "agree_t_at_0.05"]], on=["id", "cohort"], how="left", validate="1:1")
-assert len(s7) == 14 and s7.p_param_ancombc2.notna().all() and (s7.p_perm_ancombc2 * s7.B).sub((s7.p_perm_ancombc2 * s7.B).round()).abs().max() < 1e-9
+assert len(s7) == 16 and s7.p_param_ancombc2.notna().all() and (s7.p_perm_ancombc2 * s7.B).sub((s7.p_perm_ancombc2 * s7.B).round()).abs().max() < 1e-9
 s7 = s7.rename(columns={"p_perm_ancombc2": "p_perm_ancombc2_b_over_B (as stored)", "B": "B_permutations"})
 k = list(s7.columns).index("p_perm_ancombc2_b_over_B (as stored)"); new = ["B_permutations", "p_perm_emp_ancombc2", "p_param_ancombc2", "agree_at_0.05", "p_t_ancombc2", "agree_t_at_0.05"]
 s7 = s7[[c for c in s7.columns[:k + 1] if c not in new] + new + [c for c in s7.columns[k + 1:] if c not in new]]
-assert int(s7["agree_at_0.05"].sum()) == 13 and int(s7["agree_t_at_0.05"].sum()) == 12
+assert int(s7["agree_at_0.05"].sum()) == 15 and int(s7["agree_t_at_0.05"].sum()) == 14
 P48 = ("48.1: W_ancombc2_cal is W rescaled by its permutation-null SD when that exceeds 1; the rescaling corrects the spread of the null but not its shape. "
        "p_t_ancombc2 is the Student-t p of the rescaled W on the residual df, which is the p the labels use for a target in one cohort; p_param_ancombc2 is the "
        "normal-tail p of the same W (reported in draft 20). p_perm_emp_ancombc2 is the empirical permutation p, (b + 1)/(B + 1). The Student-t and empirical p "
-       "agree at 0.05 in 12 of 14 cohort estimates of the seven claims (T4 and T6 in Charolais differ, both against the published direction); the normal-tail "
-       "and empirical p agree in 13 of 14.")
+       "agree at 0.05 in 14 of 16 cohort estimates of the eight claims (T4 and T6 in Charolais differ, both against the published direction); the normal-tail "
+       "and empirical p agree in 15 of 16. With the seven claims of drafts 20 to 22 the counts were 12 of 14 and 13 of 14; T3 adds two agreeing estimates.")
 S = [  # (sheet name <= 31 chars, frame, note)
- ("A48 seven claims, per cohort", s7, "48.1: per cohort n, df, CLR partial r with 95% Fisher interval, parametric and Freedman-Lane p; ANCOM-BC2 W rescaled by its permutation-null SD when that exceeds 1 (W_ancombc2_cal), r and interval; the stored permutation share b/B, the empirical permutation p (b + 1)/(B + 1), the normal-tail p (draft 20) and the Student-t p on the residual df (draft 21) of the rescaled W, each with its agreement with the empirical p at 0.05 (script 146; results/late_p_compare/); minimum detectable r at 80% power."),
- ("A48 seven claims, pooled", rd(f"{A48}/seven/seven_pooled.tsv"), "48.1: mKH pooled CLR r and interval, tau-hat, I-squared, Q p; fixed-effect comparator; Amendment 37 pooled r, q and label; Amendment 47 label; reasons for no replicated label; pattern codes A to E per estimator; secondary criteria S-a and S-b (reported only, never replication)."),
- ("A48 seven claims, secondary", rd(f"{A48}/seven/secondary_matched.tsv"), "48.1: secondary criteria for every matched claim (k = 1 and k >= 2)."),
- ("A48 concordance", cc, "48.1: share of cohort estimates with the published sign. The binomial p is descriptive only: the estimates are not independent across targets (draft 19 reports the sign counts only)."),
- ("A48 counts", rd(f"{A48}/seven/counts_by_classification.tsv"), "48.1: matched claims and secondary-criterion counts with S1 as a matched claim and as a phenotype-transfer test."),
+ ("A49 eight claims, per cohort", s7, "48.1 after Amendment 49 (T3 added; the other seven claims unchanged): per cohort n, df, CLR partial r with 95% Fisher interval, parametric and Freedman-Lane p; ANCOM-BC2 W rescaled by its permutation-null SD when that exceeds 1 (W_ancombc2_cal), r and interval; the stored permutation share b/B, the empirical permutation p (b + 1)/(B + 1), the normal-tail p (draft 20) and the Student-t p on the residual df (draft 21) of the rescaled W, each with its agreement with the empirical p at 0.05 (script 146; results/late_p_compare/); minimum detectable r at 80% power."),
+ ("A49 eight claims, pooled", ra("eight/eight_pooled.tsv"), "48.1 after Amendment 49: mKH pooled CLR r and interval, tau-hat, I-squared, Q p; fixed-effect comparator; Amendment 37 pooled r, q and label; Amendment 47 label; reasons for no replicated label; pattern codes A to E per estimator; secondary criteria S-a and S-b (reported only, never replication)."),
+ ("A49 eight claims, secondary", ra("eight/secondary_matched.tsv"), "48.1 after Amendment 49: secondary criteria for every matched claim (k = 1 and k >= 2); T3 added."),
+ ("A49 concordance", cc, "48.1 after Amendment 49 (eight claims; T3 adds two cohort estimates to every set): share of cohort estimates with the published sign. The binomial p is descriptive only: the estimates are not independent across targets (draft 19 reports the sign counts only)."),
+ ("A49 counts", ra("eight/counts_by_classification.tsv"), "48.1 after Amendment 49: matched claims and secondary-criterion counts under each classification, labelled by what produced it: "
+  "S1 as a matched claim or as a cross-phenotype transfer, and T3 without a direction (as recorded before Amendment 49) or with its published direction. "
+  "Row 1 (21 matched, 7 in two cohorts) is Amendment 48 as run (draft 17); row 2 (20 and 6) is drafts 18 to 22; row 4 (21 and 7, S1 as a transfer, T3 directed) "
+  "is final. Rows 1 and 4 share the counts 21 and 7 for different reasons: S1 counted as matched in row 1, T3 directed in row 4."),
  ("A48 S1 against yield", rd(f"{A48}/seven/s1_yield.tsv"), "48.1: S1 Sharpea against Wallace CH4 per kg DMI (k = 1)."),
  ("A48 ANCOM-BC2 configuration", rd(f"{A48}/ancombc2/config.tsv"), "48.2(a): every ancombc2() argument as executed, defaults resolved from the installed ANCOMBC version."),
  ("A48 ANCOM-BC2 label p check", rd(f"{A48}/ancombc2/label_p_check.tsv"), "48.2(a): labels use parametric p values of the rescaled W: the Student-t p on the residual df for a target in one cohort, including a leave-one-cohort-out analysis reduced to one cohort, and a REML random-effects z test on Fisher z for a target in two or more cohorts. Neither is an empirical permutation p."),
@@ -142,12 +163,31 @@ S = [  # (sheet name <= 31 chars, frame, note)
  ("A48 Charolais refits", rd(f"{A48}/charolais/loao.tsv"), "48.6: every refit."),
  ("A48 MDE, per cohort", rd(f"{A48}/power/mde_cohort.tsv"), "48.7: minimum detectable r at 80% power, two-sided alpha 0.05, per cohort and table."),
  ("A48 MDE, pooled", rd(f"{A48}/power/mde_pooled.tsv"), "48.7: fixed-effect minimum detectable r and expected mKH half-width at tau = 0 per pooled configuration."),
- ("A48 published effects", pe, "48.7: published effects converted to r (Li et al. extreme-group values; Nelore coefficient/SE with an assumed df) beside each cohort's interval. These conversions are not on the CLR scale, so the comparison is not used in the manuscript (draft 19)."),
+ ("A49 published effects", pe, "48.7 after Amendment 49 (T3 now compared in the published direction): published effects converted to r (Li et al. extreme-group values; Nelore coefficient/SE with an assumed df) beside each cohort's interval. These conversions are not on the CLR scale, so the comparison is not used in the manuscript (draft 19)."),
  ("A48 attenuation", at, "48.7: hypothetical reliability scenarios: observed r = true r x sqrt(trait x feature reliability) with assumed reliabilities 0.5, 0.7 and 0.9. No reliability is estimated; the Charolais GTDB vs SILVA correlation is not a reliability estimate."),
  ("A48 mapping, MC1 only", rd(f"{A48}/mapping/mc1_pooled.tsv"), "48.8: labels and exclusions with MC1 cohort estimates only (no refit). excl_*_full: the statement with all cohorts."),
  ("A48 clade ratio grid", g.drop(columns=["analysis_no"]), "48.9: 18 cells (assignment margin x pseudo-count x minimum assigned share) x 4 analyses; clade_ratio_analysis decoded from the seed (seed = 4890000 + 100 x analysis + cell)."),
  ("A48 clade ratio influence", rd(f"{A48}/clade_ratio/influence.tsv"), "48.9: Wallace CH4 per kg DMI, current cell: Cook's distance refit and MM regression."),
  ("A48 clade ratio assignment", rd(f"{A48}/clade_ratio/assignment.tsv"), "48.9: share of ASVs assigned at each margin."),
+]
+dv = ra("diversity/diversity_pooled.tsv"); dc = pd.concat([ra(f"diversity/{c}_diversity.tsv") for c in ("nelore", "charolais_mrna", "alberta_all")], ignore_index=True)
+S += [
+ ("A49 changes", ra("changes.tsv"), "Amendment 49 (correction made after all results were seen): every value that changed when T3 took its published direction (higher in L-RFI, "
+  "Li et al. 2019), file by file, before and after (script 149, mode diff). No estimate, interval, p or q value changed; every changed row with a target id is T3; "
+  "the other rows are counts. Sheets made before Amendment 49 keep T3 as it was recorded then."),
+ ("A49 changes, summary", ra("changes_summary.tsv"), "Amendment 49: per file, rows before and after, cells changed, rows added and removed."),
+ ("A49 labels", ra("labels/labels_rfi.tsv"), "Amendment 49: the Amendment 47.2 RFI labels (CLR, modified Knapp-Hartung) rebuilt from the stored estimates with the corrected direction (script 149, build); "
+  "they reproduce 'A47 labels' exactly with the pre-correction keys. Only T3 changes: 'not replicated (direction not stated)' becomes 'not replicated'."),
+ ("A49 A37 labels", ra("a37/classification_all.tsv"), "Amendment 49: the Amendment 37 primary labels (calibrated ANCOM-BC2, all Alberta animals) rebuilt with the corrected direction; only T3 changes."),
+ ("A49 intervals", ra("intervals/pooled_intervals.tsv"), "Amendment 49: the Amendment 47.1 intervals with the direction-dependent columns (published_dir, stratum, claim, one-sided exclusions) "
+  "recomputed; no interval changes. The benchmark exclusions under the designated procedure are unchanged (8 RFI at r = 0.30, 6 methane at r = 0.15)."),
+ ("A49 exclusion counts", ra("intervals/exclusion_counts.tsv"), "Amendment 49: exclusion counts by arm, single vs pooled, directional vs magnitude claim and method; T3 moves from magnitude to directional."),
+ ("A49 diversity", dv, "Amendment 49 (endpoint correction made after all results were seen): Li et al. report archaeal Simpson evenness, which fits mothur's simpsoneven = (1/D) / S. "
+  "It is computed per rarefaction (S = genera present in that rarefied sample) and averaged over the same 100 rarefactions as Amendment 44 (same seed and model). "
+  "The four source endpoints (bacterial Shannon evenness, bacterial Shannon index, archaeal Simpson evenness, archaeal inverse Simpson) are pooled (REML over the beef cohorts) "
+  "with BH over the four; the Simpson index (1 - D), used in Amendment 44, is reported alone as exploratory, outside the correction family. Tests are two-sided as planned; "
+  "source_dir and sign_agrees_with_source give the direction Li et al. report and whether the pooled sign agrees."),
+ ("A49 diversity, per cohort", dc, "Amendment 49: per cohort and index, genera present, rarefaction depth, n, df, t (W) and partial r of the RFI term (scripts lib_late.R and 105 with A49=1)."),
 ]
 assert all(len(n) <= 31 for n, _, _ in S), [n for n, _, _ in S if len(n) > 31]
 nb = b2["Notes"].copy(); nb["Description"] = nb.Description.str.replace("the validated procedure", "the procedure that met the Amendment 47 coverage rule", regex=False).str.replace("the per-target validated range", "the per-target range over which the coverage rule was met", regex=False)
@@ -155,10 +195,15 @@ HIST = " (historical wording from the committed amendment; these were internal p
 for a in ("in response to an external statistical review", "in response to a second external review"):
     assert nb.Description.str.contains(a, regex=False).sum() == 1, a
     nb["Description"] = nb.Description.str.replace(a, a + HIST, regex=False)
-n2 = pd.concat([nb, pd.DataFrame({"Item": ["A48 sheets", "Figure 4, mixed outcomes", "A48 seven claims, p values"] + [n for n, _, _ in S],
+n2 = pd.concat([nb, pd.DataFrame({"Item": ["A48 sheets", "A49 sheets", "Figure 4, mixed outcomes", "A49 eight claims, p values"] + [n for n, _, _ in S],
     "Description": ["Sheets starting 'A48' are late analyses, run after all primary, late, Amendment 46 and Amendment 47 results were seen "
                     "(Amendment 48 and its addenda, in response to pre-submission assessments of the draft); they set no label. Source files in "
                     "results/late_a48/; every number the manuscript takes from them is in results/late_a48/manifest_a48.tsv.",
+                    "Sheets starting 'A49' come from Amendment 49 (29 Nov 2026), two corrections made after all results were seen: the published direction of T3 "
+                    "Chloroflexi (higher in low-RFI Charolais steers, Li et al. 2019; recorded before as not stated) and the archaeal diversity endpoint (Simpson "
+                    "evenness, not the Simpson index). No model was refitted for the first; the diversity indices were recomputed from the same rarefactions. "
+                    "Source files in results/late_a49/. The 48.1 claim sheets are now eight claims (T3 added); sheets made before Amendment 49, including "
+                    "'Pooled results', 'A46 ...' and 'A47 ...', keep T3 as it was recorded then, and 'A49 changes' lists every value that changed.",
                     "The pooled row combining Difford g per day with Wallace per kg intake (different outcomes), removed from Figure 4 in draft 18, "
                     "is in 'Pooled results', version 'Methane, Wallace per kg DMI', target M1.", P48] + [t for _, _, t in S]})], ignore_index=True)
 sheets2 = [("Notes", n2)] + [(k, v) for k, v in b2.items() if k != "Notes"] + [(n, f) for n, f, _ in S]
@@ -191,6 +236,6 @@ with tempfile.TemporaryDirectory() as td:
 print("wrote", OUT[3], "| Part 0 docs/ANALYSIS_CLASSES.md, Part 1 docs/DEVIATIONS.md, Part 2 plan/ANALYSIS_PLAN.md (", len(plan.splitlines()), "lines )")
 
 # ---------------------------------------------------------------- Additional file 4
-src4 = P("results", "figures_draft18", "af4_seven_claims.pdf")
+src4 = P("results", "figures_draft18", "af4_eight_claims.pdf")
 if not os.path.exists(src4): sys.exit(f"missing {src4}: run scripts/139_figures_draft18.R first")
 shutil.copyfile(src4, OUT[4]); print("wrote", OUT[4])

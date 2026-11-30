@@ -5,12 +5,13 @@
 # (plan/target_keys.tsv, Supplementary Table 7), r = t / sqrt(t^2 + 48) (df approximate); Li et al. set, extreme-group point-biserial r from the reported p (qval column)
 # with t on 14 df (8 vs 8); methane sources not convertible. Each published r against each independent cohort's CLR interval. Attenuation: true r = observed r /
 # sqrt(trait reliability x feature reliability), reliabilities 0.5, 0.7, 0.9. Usage: 134_a48_power.R. Writes results/late_a48/power/ only.
+# Amendment 49 (A49=1, after 149 build): corrected directions and the rebuilt intervals; writes results/late_a49/power/ only (only T3 rows can change).
 root <- Sys.getenv("RUMEN_ROOT", "/data/rumen_multicohort"); sdir <- dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value=TRUE)[1]))
 source(file.path(sdir, "lib_a46.R")); source(file.path(sdir, "lib_a47.R")); source(file.path(sdir, "lib_a48.R")); a48_gate(root)
 od <- a48_dir(root, "power"); outs <- file.path(od, c("mde_cohort.tsv", "mde_pooled.tsv", "published_effects.tsv", "attenuation.tsv")); a48_fresh(outs)
 cat(A48_LABEL, "| 48.7 power, published effects and attenuation\n")
 K <- qnorm(0.975) + qnorm(0.80); mde <- function(m) tanh(K / sqrt(m))
-ce <- rd(file.path(root, "results", "late_a46", "effect_size", "cohort_estimates.tsv")); PI <- rd(file.path(root, "results", "late_a47", "intervals", "pooled_intervals.tsv")); PI <- PI[PI$version == "primary", ]
+ce <- rd(file.path(root, "results", "late_a46", "effect_size", "cohort_estimates.tsv")); PI <- rd(a49_in(root, "results/late_a47/intervals/pooled_intervals.tsv")); PI <- PI[PI$version == "primary", ]
 c1 <- rd(file.path(root, "results", "late_a47", "intervals", "check1_cells.tsv")); tk <- rd(file.path(root, "plan", "target_keys.tsv")); dirs <- a48_dirs(root)
 MC <- unique(ce[, c("cohort", "table", "n", "df")]); MC$mde_80 <- mde(MC$df - 1); MC <- MC[order(MC$cohort, MC$table), ]
 P2 <- PI[PI$k >= 2, ]

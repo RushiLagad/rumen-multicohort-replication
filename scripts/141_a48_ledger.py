@@ -7,21 +7,42 @@ Estimates: results/late_a47/intervals/pooled_intervals.tsv (version primary): CL
 cohort's own interval for k = 1, with the method, role and validation statement. Labels: results/late_a47/labels/labels_{rfi,methane}.tsv
 (label_a47) beside the Amendment 37 primary label. Mapping: results/late_a48/mapping/mapping_classes.tsv (MC1 to MC4 per target and cohort).
 Writes results/late_a48/ledger/evidence_ledger_a47.tsv (never overwrites). Usage: 141_a48_ledger.py [root]
+Amendment 49 (A49=1, after 149 build): intervals and RFI labels rebuilt by 149 (scripts/a49_redirect.tsv); published direction and evidence category from the
+corrected plan/target_keys.tsv, by the rule of 118 (checked: the rule on plan/target_keys_a48.tsv reproduces every Amendment 46 category); writes
+results/late_a49/ledger/evidence_ledger_a47.tsv.
 """
-import os, sys
+import os, sys, importlib.util
 import pandas as pd
+_s = importlib.util.spec_from_file_location("lib_a49", os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib_a49.py")); a49 = importlib.util.module_from_spec(_s); _s.loader.exec_module(a49)
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/data/rumen_multicohort"; P = lambda *a: os.path.join(ROOT, *a)
 LABEL = "late analysis, run after all primary, late, Amendment 46 and Amendment 47 results were seen (Amendment 48.11, reporting only)"
 od = P("results", "late_a48", "ledger"); out = os.path.join(od, "evidence_ledger_a47.tsv")
+if a49.on():
+    a49.gate(ROOT); out = a49.path_out(ROOT, "results/late_a48/ledger/evidence_ledger_a47.tsv"); od = os.path.dirname(out); LABEL += "; " + a49.LABEL
 if os.path.exists(out): sys.exit(f"output exists, Amendment 48 never overwrites: {out}")
 rd = lambda f: pd.read_csv(P(f), sep="\t", dtype={"id": str})
 L46 = rd("results/late_a46/ledger/evidence_ledger.tsv")
-p = rd("results/late_a47/intervals/pooled_intervals.tsv"); p = p[p.version == "primary"].copy()
-lab = pd.concat([rd("results/late_a47/labels/labels_rfi.tsv"), rd("results/late_a47/labels/labels_methane.tsv")], ignore_index=True)
+rdi = lambda f: pd.read_csv(a49.path_in(ROOT, f), sep="\t", dtype={"id": str})   # the original file unless A49=1 lists a replacement
+p = rdi("results/late_a47/intervals/pooled_intervals.tsv"); p = p[p.version == "primary"].copy()
+lab = pd.concat([rdi("results/late_a47/labels/labels_rfi.tsv"), rd("results/late_a47/labels/labels_methane.tsv")], ignore_index=True)
 mc = rd("results/late_a48/mapping/mapping_classes.tsv")
 assert len(L46) == 38 and len(p) == 38 and set(L46.id) == set(p.id), "ledger and Amendment 47 intervals must cover the same 38 targets"
 assert (p.designated_method == "mkh").all() and p.validated_procedure.all()
+if a49.on():   # published direction and evidence category from the corrected keys, by the rule of 118_a46_ledger.py
+    def category(arm, i, t):
+        site, ph, d = t["site"], t["phenotype"], str(t["direction"])
+        if t["set"] == "Canonical": return "Candidate taxon (no single source claim, no direction)"
+        if arm == "Methane" and ph == "RME_GC": return "Cross-phenotype transfer (residual methane claim tested against daily output)" + ("; fecal source" if site == "feces" else "")
+        if site == "feces": return "Cross-site transfer (fecal claim tested in rumen)"
+        if i == "M3" or not any(k in d for k in ("higher", "lower")): return "Published claim without direction"
+        return "Matched claim (rumen, same trait type, published direction)"
+    tka = rd("plan/target_keys_a48.tsv").set_index("id"); tkb = rd("plan/target_keys.tsv").set_index("id")
+    cat_a = [category(r.arm, r.id, tka.loc[r.id]) for r in L46.itertuples()]
+    assert cat_a == list(L46.evidence_category) and list(tka.loc[L46.id, "direction"].astype(str)) == list(L46.published_direction.astype(str)), "the 118 rule does not reproduce the Amendment 46 ledger"
+    L46 = L46.copy(); L46["published_direction"] = list(tkb.loc[L46.id, "direction"]); L46["evidence_category"] = [category(r.arm, r.id, tkb.loc[r.id]) for r in L46.itertuples()]
+    ch = L46.id[(L46.evidence_category != pd.Series(cat_a, index=L46.index)) | (L46.published_direction.astype(str) != list(tka.loc[L46.id, "direction"].astype(str)))]
+    assert list(ch) == ["T3"], f"Amendment 49 changes only T3: {list(ch)}"
 
 COH = {"nelore": "Nelore", "charolais_mrna": "Charolais", "alberta_all": "Alberta", "difford": "Difford", "wallace": "Wallace"}
 keep = ["arm", "id", "target", "set", "rank", "source_site", "source_phenotype", "published_direction", "source", "evidence_category",

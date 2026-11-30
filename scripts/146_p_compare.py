@@ -15,16 +15,24 @@ results/methane_pooled/estimates_calibrated.tsv, results/late_a46/effect_size/co
 Writes (refuses to overwrite): results/late_p_compare/{seven_claims_p.tsv, all_targets_p.tsv, summary.tsv}, results/manifest/draft20_numbers.tsv and
 results/manifest/draft21_numbers.tsv.
 Stops without writing if any value cited in draft 20 or draft 21 differs from what the files give. Usage: 146_p_compare.py [root]
+Amendment 49 (A49=1, after 128 with A49=1): the eight claims (T3 added) from results/late_a49/eight/; published directions from the rebuilt intervals
+(results/late_a49/intervals/pooled_intervals.tsv); the draft 20 and 21 checks are run on the seven claims they cite (T3 left out) and must still pass;
+writes results/late_a49/p_compare/{eight_claims_p.tsv, all_targets_p.tsv, summary.tsv} and no manifest (the draft 23 manifest is item 7 of DRAFT23_NOTES).
 """
-import os, sys, math, subprocess
+import os, sys, math, subprocess, importlib.util
 import pandas as pd
+_s = importlib.util.spec_from_file_location("lib_a49", os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib_a49.py")); a49 = importlib.util.module_from_spec(_s); _s.loader.exec_module(a49)
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/data/rumen_multicohort"; P = lambda *a: os.path.join(ROOT, *a)
 OD = P("results", "late_p_compare")
 OUT = [os.path.join(OD, f) for f in ("seven_claims_p.tsv", "all_targets_p.tsv", "summary.tsv")] + [P("results", "manifest", f"draft{d}_numbers.tsv") for d in (20, 21)]
+A49 = a49.on(); NM = "eight" if A49 else "seven"
+if A49:
+    a49.gate(ROOT); OUT = [a49.path_out(ROOT, f"results/late_p_compare/{f}") for f in ("seven_claims_p.tsv", "all_targets_p.tsv", "summary.tsv")]
 ex = [f for f in OUT if os.path.exists(f)]
 if ex: sys.exit(f"output exists, never overwritten: {ex}")
 LABEL = "reporting only (drafts 20 and 21): computed from the stored Amendment 37 permutation results; no new fit or permutation"
+if A49: LABEL += "; " + a49.LABEL
 rd = lambda *a: pd.read_csv(P(*a), sep="\t", dtype={"id": str})
 p_norm = lambda w: math.erfc(abs(w) / math.sqrt(2))
 
@@ -63,6 +71,11 @@ ce = rd("results", "late_a46", "effect_size", "cohort_estimates.tsv")
 dirs = ce.groupby("id").published_dir.agg(lambda x: sorted(set(x.dropna())))   # empty for targets without a published direction (C1 to C6, T3, M3)
 assert all(len(v) <= 1 for v in dirs), "a target has more than one published direction"
 E["published_dir"] = E.id.map(lambda i: dirs[i][0] if i in dirs and len(dirs[i]) else float("nan"))
+if A49:   # directions from the rebuilt intervals: they differ from the Amendment 46 file for T3 only
+    pi = pd.read_csv(a49.path_in(ROOT, "results/late_a47/intervals/pooled_intervals.tsv"), sep="\t", dtype={"id": str}); pi = pi[pi.version == "primary"].set_index(["arm", "id"]).published_dir
+    new = pd.Series([pi.get((a, i), float("nan")) for a, i in zip(E.arm, E.id)], index=E.index)
+    d = E.id[~((new == E.published_dir) | (new.isna() & E.published_dir.isna()))].unique().tolist(); assert d == ["T3"], d
+    E["published_dir"] = new
 E["b"] = (E.p_perm * E.k_null).round().astype(int)
 E["p_param_ancombc2"] = E.W.map(p_norm)
 E["p_perm_emp_ancombc2"] = (E.b + 1) / (E.k_null + 1)
@@ -75,11 +88,13 @@ E = E.rename(columns={"W": "W_ancombc2_cal", "p_perm": "p_perm_ancombc2_b_over_B
 E["analysis"] = LABEL
 
 # ---- seven claims (48.1)
-S = rd("results", "late_a48", "seven", "seven_claims.tsv")
+S = pd.read_csv(a49.path_in(ROOT, "results/late_a48/seven/seven_claims.tsv"), sep="\t", dtype={"id": str})
 K = S[["id", "target", "arm", "cohort", "published_dir", "W_ancombc2_cal", "p_perm_ancombc2"]].merge(
     E[["id", "cohort", "df", "B", "b", "W_ancombc2_cal", "p_param_ancombc2", "p_perm_emp_ancombc2", "agree_at_0.05", "p_t_ancombc2", "agree_t_at_0.05", "W_direction"]], on=["id", "cohort"], suffixes=("", "_e"), validate="1:1")
-assert len(K) == 14 and (K.W_ancombc2_cal - K.W_ancombc2_cal_e).abs().max() < 1e-12 and (K.p_perm_ancombc2 - K.b / K.B).abs().max() < 1e-12
+assert len(K) == (16 if A49 else 14) and (K.W_ancombc2_cal - K.W_ancombc2_cal_e).abs().max() < 1e-12 and (K.p_perm_ancombc2 - K.b / K.B).abs().max() < 1e-12
 K = K.drop(columns=["W_ancombc2_cal_e"]).rename(columns={"p_perm_ancombc2": "p_perm_ancombc2_b_over_B (as stored)"}); K["analysis"] = LABEL
+KS = K                                        # the claims written and summarised (eight with A49)
+if A49: K = KS[KS.id != "T3"].copy()          # the seven claims cited in drafts 20 and 21, checked below
 
 # ---- values cited in draft 20 (review chat, DRAFT20_NOTES_FOR_SERVER.md item 1): W, parametric p, empirical p to 2, 3 and 3 decimals
 EXP = {("T2", "nelore"): (0.24, .808, .746), ("T2", "charolais_mrna"): (0.19, .846, .746), ("T4", "nelore"): (-1.36, .175, .194), ("T4", "charolais_mrna"): (-2.04, .042, .020),
@@ -111,14 +126,15 @@ if not (int(K["agree_t_at_0.05"].sum()) == 12 and sorted(map(tuple, disT[["id", 
 
 # ---- all primary target-cohort estimates (optional item; report only)
 A = E[E.in_61_tests]; dA = A[~A["agree_at_0.05"]]; dT = A[~A["agree_t_at_0.05"]]
+dis, emp_pub, disT = KS[~KS["agree_at_0.05"]], KS[(KS.p_perm_emp_ancombc2 < 0.05) & (KS.W_direction == "published")], KS[~KS["agree_t_at_0.05"]]; both = emp_pub.groupby("id").size()
 if not (len(dT) == 3 and sorted(map(tuple, dT[["id", "cohort"]].values)) == [("N37", "wallace"), ("T4", "charolais_mrna"), ("T6", "charolais_mrna")] and (dT.W_direction == "against").all()
         and round(dT.loc[dT.id == "N37", "p_t_ancombc2"].iloc[0], 3) == 0.041):
     sys.exit(f"Student-t disagreements over the 61 tests differ from draft 21, nothing written: {dT[['id', 'cohort']].values.tolist()}")
 summ = pd.DataFrame([
-    ("seven claims: cohort estimates", 14, ""), ("seven claims: agree at 0.05", int(K["agree_at_0.05"].sum()), ""),
-    ("seven claims: disagree at 0.05", len(dis), "; ".join(f"{r.id} {r.cohort} (parametric {r.p_param_ancombc2:.3f}, empirical {r.p_perm_emp_ancombc2:.3f}, W {r.W_direction} the published direction)" for r in dis.itertuples())),
-    ("seven claims: empirical p < 0.05 in the published direction", len(emp_pub), "; ".join(f"{r.id} {r.cohort} (empirical {r.p_perm_emp_ancombc2:.3f}, parametric {r.p_param_ancombc2:.3f})" for r in emp_pub.itertuples())),
-    ("seven claims: empirical p < 0.05 in the published direction in both cohorts", int((both >= 2).sum()), ""),
+    (f"{NM} claims: cohort estimates", len(KS), ""), (f"{NM} claims: agree at 0.05", int(KS["agree_at_0.05"].sum()), ""),
+    (f"{NM} claims: disagree at 0.05", len(dis), "; ".join(f"{r.id} {r.cohort} (parametric {r.p_param_ancombc2:.3f}, empirical {r.p_perm_emp_ancombc2:.3f}, W {r.W_direction} the published direction)" for r in dis.itertuples())),
+    (f"{NM} claims: empirical p < 0.05 in the published direction", len(emp_pub), "; ".join(f"{r.id} {r.cohort} (empirical {r.p_perm_emp_ancombc2:.3f}, parametric {r.p_param_ancombc2:.3f})" for r in emp_pub.itertuples())),
+    (f"{NM} claims: empirical p < 0.05 in the published direction in both cohorts", int((both >= 2).sum()), ""),
     ("all primary target-cohort tests (61; the M2 Wallace reanalysis excluded)", len(A), ""),
     ("all primary tests: disagree at 0.05", len(dA), "; ".join(f"{r.id} {r.cohort} (parametric {r.p_param_ancombc2:.3f}, empirical {r.p_perm_emp_ancombc2:.3f}, W {r.W_direction})" for r in dA.itertuples())),
     ("all primary tests: disagreements in the published direction", int((dA.W_direction == "published").sum()), ""),
@@ -127,8 +143,8 @@ summ = pd.DataFrame([
     ("all primary tests: empirical p < 0.05 in the published direction", int(((A.p_perm_emp_ancombc2 < 0.05) & (A.W_direction == "published")).sum()),
      "; ".join(f"{r.id} {r.cohort}" for r in A[(A.p_perm_emp_ancombc2 < 0.05) & (A.W_direction == "published")].itertuples())),
     ("all primary tests: without a published direction", int((A.W_direction == "no published direction").sum()), ""),
-    ("seven claims: Student-t p and empirical p agree at 0.05 (draft 21)", int(K["agree_t_at_0.05"].sum()), "the labels use the Student-t p on the residual df for a target in one cohort"),
-    ("seven claims: Student-t p and empirical p disagree at 0.05", len(disT), "; ".join(f"{r.id} {r.cohort} (Student-t {r.p_t_ancombc2:.3f}, empirical {r.p_perm_emp_ancombc2:.3f}, W {r.W_direction} the published direction)" for r in disT.itertuples())),
+    (f"{NM} claims: Student-t p and empirical p agree at 0.05 (draft 21)", int(KS["agree_t_at_0.05"].sum()), "the labels use the Student-t p on the residual df for a target in one cohort"),
+    (f"{NM} claims: Student-t p and empirical p disagree at 0.05", len(disT), "; ".join(f"{r.id} {r.cohort} (Student-t {r.p_t_ancombc2:.3f}, empirical {r.p_perm_emp_ancombc2:.3f}, W {r.W_direction} the published direction)" for r in disT.itertuples())),
     ("all primary tests: Student-t p and empirical p disagree at 0.05", len(dT), "; ".join(f"{r.id} {r.cohort} (Student-t {r.p_t_ancombc2:.3f}, empirical {r.p_perm_emp_ancombc2:.3f}, W {r.W_direction})" for r in dT.itertuples())),
     ("all primary tests: Student-t disagreements in the published direction", int((dT.W_direction == "published").sum()), ""),
     ("all primary tests: Student-t p < 0.05", int((A.p_t_ancombc2 < 0.05).sum()), ""),
@@ -168,10 +184,12 @@ M21 = pd.DataFrame([
 assert (M21.printed == M21.file_value).all(), M21[M21.printed != M21.file_value]
 M21["commit"] = head; M21["analysis"] = LABEL
 
-os.makedirs(OD, exist_ok=True)
-for f, x in zip(OUT, (K, E, summ, M, M21)):
+os.makedirs(os.path.dirname(OUT[0]), exist_ok=True)
+for f, x in zip(OUT, (KS, E, summ) if A49 else (K, E, summ, M, M21)):
     tmp = f + ".tmp"; x.to_csv(tmp, sep="\t", index=False); os.replace(tmp, f)
 print(f"seven claims: {int(K['agree_at_0.05'].sum())} of 14 agree at 0.05; disagreement: " + "; ".join(f"{r.id} {r.cohort} {r.p_param_ancombc2:.3f} vs {r.p_perm_emp_ancombc2:.3f} ({r.W_direction})" for r in dis.itertuples()))
 print(f"all {len(A)} primary tests: {len(dA)} disagree at 0.05 (" + "; ".join(f"{r.id} {r.cohort} {r.p_param_ancombc2:.3f} vs {r.p_perm_emp_ancombc2:.3f}, {r.W_direction}" for r in dA.itertuples()) + f"); {int((dA.W_direction == 'published').sum())} in the published direction")
 print(f"Student-t reference: seven claims {int(K['agree_t_at_0.05'].sum())} of 14 agree; 61 tests: {len(dT)} disagree (" + "; ".join(f"{r.id} {r.cohort} {r.p_t_ancombc2:.3f} vs {r.p_perm_emp_ancombc2:.3f}, {r.W_direction}" for r in dT.itertuples()) + ")")
 print(f"draft 20 and 21 numbers at commit {head}: {len(M)} + {len(M21)} rows; every printed value matches; wrote", ", ".join(os.path.relpath(f, ROOT) for f in OUT))
+if A49: print(f"Amendment 49, eight claims: {int(KS['agree_at_0.05'].sum())} of {len(KS)} agree at 0.05 (normal tail), {int(KS['agree_t_at_0.05'].sum())} of {len(KS)} (Student-t); "
+              f"T3: " + "; ".join(f"{r.cohort} W {r.W_ancombc2_cal:.2f}, Student-t p {r.p_t_ancombc2:.3f}, empirical p {r.p_perm_emp_ancombc2:.3f}, {r.W_direction}" for r in KS[KS.id == "T3"].itertuples()))

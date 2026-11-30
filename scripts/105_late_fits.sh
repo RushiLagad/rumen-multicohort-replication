@@ -4,12 +4,14 @@
 #   linda:     real fit + 200 within-design permutations for the 12 primary tables, then pooling (106).
 #   aldex2:    real fit + 2 permutations per table (timing), then 200 permutations if the projected run is under 12 h, else 50; then pooling (106).
 #   hedges:    Charolais mRNA Hedges' g, four ranks.   diversity: Li et al. diversity indices in the three beef cohorts, then pooling (107).
+#   Amendment 49: A49=1 105_late_fits.sh diversity reruns the three beef cohorts into results/late_a49/diversity/ (archaeal Simpson evenness added), logs in logs/late_a49/.
 #   Amendment 45: poscontrol (108, no new fits); mapping (Charolais mRNA and 16S target CLR, then 109); spikein (Wallace, Alberta 529, Nelore genus; 20 permuted bases x 3 effect sizes; then 110).
 set -u; cd /data/rumen_multicohort; M=${1:?method}; P=${P:-10}
 MB=/home/rlagad/.local/share/mamba/envs
 RRR=$MB/rumen-r/bin/Rscript; if [ "$M" = linda ]; then RR=$MB/rumen-late/bin/Rscript; else RR=$RRR; fi
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RR M P
-L=logs/late_$M; mkdir -p $L; export L
+L=logs/late_$M; [ "${A49:-}" = 1 ] && { [ "$M" = diversity ] || { echo "Amendment 49 reruns only the diversity indices"; exit 1; }; grep -q '^\*\*Amendment 49 (' plan/ANALYSIS_PLAN.md || { echo "commit Amendment 49 first"; exit 1; }; L=logs/late_a49/$M; }   # Amendment 49: Simpson evenness rerun, new log and result folders
+mkdir -p $L; export L
 grep -q '^\*\*Amendment 44 (' plan/ANALYSIS_PLAN.md && { case $M in poscontrol|mapping|spikein) grep -q '^\*\*Amendment 45 (' plan/ANALYSIS_PLAN.md;; esac; } && git diff --quiet HEAD -- plan/ANALYSIS_PLAN.md && git ls-files --error-unmatch scripts/lib_late.R >/dev/null 2>&1 \
   && git diff --quiet HEAD -- scripts/lib_late.R scripts/lib_replication.R scripts/21_estimate_targets.R scripts/65_estimate_alberta.R scripts/81_estimate_methane.R scripts/105_late_fits.sh scripts/106_late_pool.R scripts/107_late_hedges_diversity.R scripts/108_late_positive_controls.R scripts/109_late_mapping.R scripts/110_late_spikein.R || { echo "Amendment 44 and the scripts must be committed (and unmodified) before any late run"; exit 1; }
 echo "$(date '+%F %T') start $M | Amendment 44 commit $(git log -1 --format=%h -- plan/ANALYSIS_PLAN.md) | Rscript $RR | P $P"

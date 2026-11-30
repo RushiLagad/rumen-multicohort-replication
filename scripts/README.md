@@ -23,9 +23,12 @@ Scripts are numbered in the order they were written, which follows the order of 
 | 146 | Draft 20 reporting: normal-theory p of the rescaled W beside the empirical permutation p, and draft 20 numbers |
 | 147 | Clean-environment reproduction check (docs/REPRODUCTION_CHECK.md) |
 | 148 | Sample map: every deposit run to its BioSample, animal and count-table column, with the reason when a run was not analysed (results/sample_map/) |
+| 149 | Amendment 49 (corrections of the record, 29 Nov): rebuilds the direction-dependent tables with the corrected T3 direction and checks they reproduce the originals with the earlier keys (mode build); compares every Amendment 49 file with its original (mode diff). With A49=1, 128, 134, 141, 144 and 146 write the corrected files to results/late_a49/ (inputs listed in a49_redirect.tsv), and 105 and 107 rerun the diversity indices with archaeal Simpson evenness |
+| 150, 150b | Full number diff (DRAFT22_NOTES item 1, DRAFT23_NOTES item 7): 150 extracts every number from the manuscript .docx (exclusions by rule, printed), matches each to its row in results/manifest/draft*_all_numbers.tsv by section, sentence or table cell, recomputes the printed value from the source cell with the row's rule, and reports mismatches, numbers with no row and rows no longer in the text; 150b built the draft 22 manifest |
 | lib_replication.R | Shared pooling and labelling functions |
 | lib_clr.R | Shared functions for the second method (centred log-ratio with linear models) |
 | lib_late.R | Shared functions for the late analyses (Amendment 44), called from 21, 65 and 81 |
 | lib_a46.R, lib_a47.R, lib_a48.R | Shared functions for Amendments 46, 47 and 48 |
+| lib_a49.R, lib_a49.py, a49_redirect.tsv | Amendment 49 switch (A49=1): corrected keys, the files that replace their originals, output folder results/late_a49/ |
 
 Long runs were started as background jobs with memory limits, and every job can be resumed: it skips any output that already exists.
