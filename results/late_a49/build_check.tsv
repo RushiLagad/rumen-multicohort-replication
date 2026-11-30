@@ -1,0 +1,6 @@
+table	rows	columns	max_abs_difference	tolerance	reproduced	analysis
+replication_rfi3_calibrated/classification_all.tsv	76	36	4.38538094726937e-15	1e-06	TRUE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+late_a47/labels/labels_rfi.tsv	76	16	4.9960036108132e-16	1e-06	TRUE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+late_a47/labels/label_summary.tsv	5	6	0	1e-06	TRUE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+late_a47/intervals/pooled_intervals.tsv	48	11	0	0	TRUE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+late_a47/intervals/exclusion_counts.tsv	108	13	0	0	TRUE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted

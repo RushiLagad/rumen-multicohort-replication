@@ -1,0 +1,22 @@
+file	original	rows_before	rows_after	cells_changed	rows_added	rows_removed	ids_changed	unchanged	analysis
+a37/classification_all.tsv	results/replication_rfi3_calibrated/classification_all.tsv	76	76	2	0	0	T3	FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+labels/labels_rfi.tsv	results/late_a47/labels/labels_rfi.tsv	76	76	5	0	0	T3	FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+labels/label_summary.tsv	results/late_a47/labels/label_summary.tsv	5	5	8	0	0		FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+intervals/pooled_intervals.tsv	results/late_a47/intervals/pooled_intervals.tsv	48	48	3	0	0	T3	FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+intervals/exclusion_counts.tsv	results/late_a47/intervals/exclusion_counts.tsv	108	108	20	0	0		FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+eight/eight_claims.tsv	results/late_a48/seven/seven_claims.tsv	14	16	0	2	0	T3	FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+eight/eight_pooled.tsv	results/late_a48/seven/seven_pooled.tsv	7	8	0	1	0	T3	FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+eight/concordance.tsv	results/late_a48/seven/concordance.tsv	6	6	8	4	4		FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+eight/secondary_matched.tsv	results/late_a48/seven/secondary_matched.tsv	21	22	0	1	0	T3	FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+eight/counts_by_classification.tsv	results/late_a48/seven/counts_by_classification.tsv	2	4	0	4	2		FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+eight/s1_yield.tsv	results/late_a48/seven/s1_yield.tsv	1	1	0	0	0		TRUE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+power/mde_cohort.tsv	results/late_a48/power/mde_cohort.tsv	14	14	0	0	0		TRUE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+power/mde_pooled.tsv	results/late_a48/power/mde_pooled.tsv	18	18	0	0	0		TRUE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+power/published_effects.tsv	results/late_a48/power/published_effects.tsv	39	39	2	0	0	T3	FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+power/attenuation.tsv	results/late_a48/power/attenuation.tsv	252	252	0	0	0		TRUE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+ledger/evidence_ledger_a47.tsv	results/late_a48/ledger/evidence_ledger_a47.tsv	38	38	7	0	0	T3	FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+ledger/evidence_ledger_a47_v2.tsv	results/late_a48/ledger/evidence_ledger_a47_v2.tsv	38	38	7	0	0	T3	FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+ledger/category_counts_v2.tsv	results/late_a48/ledger/category_counts_v2.tsv	13	13	4	0	0		FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+p_compare/eight_claims_p.tsv	results/late_p_compare/seven_claims_p.tsv	14	16	0	2	0	T3	FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+p_compare/all_targets_p.tsv	results/late_p_compare/all_targets_p.tsv	62	62	4	0	0	T3	FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
+p_compare/summary.tsv	results/late_p_compare/summary.tsv	18	18	1	7	7		FALSE	correction made after all results were seen (Amendment 49): published direction of T3 Chloroflexi; no model refitted
