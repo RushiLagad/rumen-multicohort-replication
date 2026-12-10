@@ -29,7 +29,7 @@ Draft 23 (Amendment 49, corrections made after all results were seen; reporting 
   rerun (105 and 107 with A49=1) and 139 first.
 Usage: 142_additional_files_draft18.py [root]   (needs pandoc >= 2.11, openpyxl; imports write_book from scripts/104_additional_files.py)
 """
-import os, re, sys, shutil, subprocess, tempfile, zipfile, importlib.util
+import datetime, os, re, sys, shutil, subprocess, tempfile, zipfile, importlib.util
 import pandas as pd
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/data/rumen_multicohort"; P = lambda *a: os.path.join(ROOT, *a)
@@ -56,6 +56,10 @@ assert len(led) == 38 and len(mc) == 61
 T = b1["Targets"].copy()
 cls = mc.assign(c=mc.cohort.map(COH)).groupby("id").apply(lambda x: "; ".join(f"{c} {k}" for c, k in zip(x.c, x["class"])), include_groups=False)
 T.insert(T.columns.get_loc("Target") + 1, "Mapping confidence (48.8)", T["ID"].map(cls).fillna(""))
+QP = {"Li": "p", "Nelore": "q (Benjamini-Hochberg)"}   # draft 26: say which statistic the source reported (external review)
+assert set(T.loc[T["Published q or p"].notna(), "Set"]) <= set(QP), sorted(set(T.loc[T["Published q or p"].notna(), "Set"]))
+T.insert(T.columns.get_loc("Published q or p") + 1, "Published q or p: which",
+         T["Set"].where(T["Published q or p"].notna()).map(QP).fillna(""))
 for i in ("M1", "M2", "S1"):   # 48.11 source audit: the ledger's source and phenotype for these three
     m = T["ID"] == i; assert m.sum() == 1, i; r = led[led.id == i].iloc[0]
     T.loc[m, "Source"] = r.source; T.loc[m, "Published trait"] = r.source_phenotype
@@ -78,6 +82,15 @@ n1 = pd.concat([n1, pd.DataFrame({"Item": ["Targets, T3 (Amendment 49)", "Ledger
     "The published direction of T3 was transcribed as 'not stated (CHAR)' when the plan was written; Amendment 49 corrects it to 'higher in L-RFI (CHAR)' "
     "from the source sentence. plan/target_keys_a48.tsv keeps the file as it was before the correction.",
     "The Amendment 48 ledger (draft 18 to draft 22), with T3 as a published claim without direction, kept for the record."]})], ignore_index=True)
+n1 = pd.concat([n1, pd.DataFrame({"Item": ["Published q or p: which", "Evidence ledger, column names"], "Description": [
+    "Which statistic the source reported for that target: 'p' for the Li set (p values only) and 'q (Benjamini-Hochberg)' for the Nelore set "
+    "(coefficients and q values from its Supplementary Table 7). Blank where the source reported neither, which is every canonical, methane and "
+    "methane secondary target. Added in draft 26 at the request of an external review; no value changed.",
+    "r_clr is the centred log-ratio partial correlation between the target's CLR abundance and the trait given the cohort's design covariates, "
+    "estimated by ordinary least squares (the Amendment 46 estimand); it is on its own scale and is not oriented to the published direction. "
+    "label_a47 is the replication label re-derived under that CLR estimand (Amendment 47); label_primary_a37 is the primary label from the "
+    "calibrated ANCOM-BC2 analysis (Amendment 37). The two agree for every target but Eubacterium. MC1 to MC4 are the mapping-confidence classes "
+    "defined in the 'Mapping confidence' note below."]})], ignore_index=True)
 n1 = pd.concat([n1, pd.DataFrame({"Item": ["Ledger A46 (historical)", "Mapping confidence", "Mapping confidence (Targets)", "Source audit"], "Description": [
     "The Amendment 46 ledger (script 118) as published with draft 17, kept for the record. Its intervals (HKSJ) are superseded by the Amendment 47 "
     "modified Knapp-Hartung intervals in 'Evidence ledger'.",
@@ -112,7 +125,12 @@ at = rd(f"{A48}/power/attenuation.tsv")
 at["note"] = ("hypothetical reliability scenarios: true r = observed r / sqrt(trait x feature reliability), capped at 1; reliabilities 0.5, 0.7, 0.9 are "
               "assumed values, not estimates; the Charolais GTDB vs SILVA correlation (Amendment 45) is not a measure of feature reliability")
 pe = ra("power/published_effects.tsv")
-pe.insert(len(pe.columns) - 1, "use", "not on the CLR scale (Li et al.: extreme-group r from a p value; Nelore: coefficient/SE with an assumed df); not compared with the CLR intervals in the manuscript")
+pe = pe.rename(columns={"r_published": "r_published (exploratory)", "comparison": "comparison (exploratory)"})
+pe["comparison (exploratory)"] = pe["comparison (exploratory)"].replace({    # draft 26: no "excluded", which read as an exclusion statement
+    "published magnitude excluded (interval below it)": "converted r lies outside this cohort's CLR interval (exploratory)",
+    "published magnitude inside the interval": "converted r lies inside this cohort's CLR interval (exploratory)"})
+assert not pe["comparison (exploratory)"].astype(str).str.contains("excluded").any()
+pe.insert(len(pe.columns) - 1, "use", "exploratory: not on the CLR scale (Li et al.: extreme-group r from a p value; Nelore: coefficient/SE with an assumed df); not compared with the CLR intervals in the manuscript")
 nh = rd(f"{A48}/dairy/not_harmonized_sources.tsv")
 # draft 20 (reporting only): parametric p of the rescaled W beside the empirical permutation p (script 146)
 pcf = os.path.join(A49, "p_compare", "eight_claims_p.tsv")
@@ -208,8 +226,20 @@ n2 = pd.concat([nb, pd.DataFrame({"Item": ["A48 sheets", "A49 sheets", "Figure 4
                     "'Pooled results', 'A46 ...' and 'A47 ...', keep T3 as it was recorded then, and 'A49 changes' lists every value that changed.",
                     "The pooled row combining Difford g per day with Wallace per kg intake (different outcomes), removed from Figure 4 in draft 18, "
                     "is in 'Pooled results', version 'Methane, Wallace per kg DMI', target M1.", P48] + [t for _, _, t in S]})], ignore_index=True)
-sheets2 = [("Notes", n2)] + [(k, v) for k, v in b2.items() if k != "Notes"] + [(n, f) for n, f, _ in S]
-af104.write_book(OUT[2], sheets2, {"Per-cohort estimates": 3, "Pooled results": 3})
+REN = {"Per-cohort estimates": "Per-cohort estimates (pre-A49)", "Pooled results": "Pooled results (pre-A49)"}   # draft 26: historical in the title
+assert set(REN) <= set(b2) and all(len(v) <= 31 for v in REN.values())
+n2["Item"] = n2.Item.map(lambda x: REN.get(x, x))
+n2["Description"] = n2.Description.str.replace("'Pooled results'", "'Pooled results (pre-A49)'", regex=False)
+sheets2 = [("Notes", n2)] + [(REN.get(k, k), v) for k, v in b2.items() if k != "Notes"] + [(n, f) for n, f, _ in S]
+A49S = [k for k, _ in sheets2 if k.startswith("A49")]   # draft 26: point to the current sheets from the top of Notes
+assert len(A49S) >= 10, A49S
+n2 = pd.concat([pd.DataFrame({"Item": ["Start here: the Amendment 49 sheets"], "Description": [
+    "These sheets carry the final values, after the two corrections of Amendment 49 (29 Nov 2026): " + "; ".join(A49S) + ". "
+    "Every other sheet was written before Amendment 49 and keeps T3 Chloroflexi as it was recorded then, a published claim without a direction, "
+    "so 'Pooled results (pre-A49)' still shows it as 'not replicated (direction not stated)'. 'A49 changes' lists every value that changed, and "
+    "no estimate or interval changed. See the 'A49 sheets' note below."]}), n2], ignore_index=True)
+sheets2[0] = ("Notes", n2)
+af104.write_book(OUT[2], sheets2, {REN["Per-cohort estimates"]: 3, REN["Pooled results"]: 3})
 print("wrote", OUT[2], "| sheets", len(sheets2))
 
 # ---------------------------------------------------------------- Additional file 3 (as 116, with the classification table first)
@@ -219,7 +249,35 @@ cls_md = re.sub(r"^# Analysis classification \(Amendment 48\.10\)", "# Part 0. A
 dev = open(P("docs", "DEVIATIONS.md"), encoding="utf-8").read(); part1 = dev[dev.index("# How to read this file"):].rstrip() + "\n"
 plan = open(P("plan", "ANALYSIS_PLAN.md"), encoding="utf-8").read()
 part2 = "\n".join(("#" + l) if re.match(r"^#{1,5} ", l) else l for l in plan.splitlines()) + "\n"
-md = cls_md.rstrip() + "\n\n" + part1 + "\n\n# Part 2. Analysis plan with all amendments (unedited)\n\n" + part2
+part1 = part1.replace("# How to read this file", "# How to read Part 1", 1)   # draft 26: the file-level note below is the first heading
+AMD = [19, 37, 39, 46, 47, 48, 49]   # the amendments the manuscript names
+def amd_entry(a):
+    m = re.search(r"^\| *%d *\| *([0-9-]+) *\| *(.+?) *\|" % a, dev, flags=re.M)
+    assert m, "amendment %d is not in the deviation table" % a
+    t = re.sub(r" \(the plan says [^)]*\)", "", re.sub(r"\s+", " ", m.group(2)))
+    if len(t) > 320:
+        c = max(t.rfind("; ", 0, 320), t.rfind(", ", 0, 320))
+        t = (t[:c] if c > 90 else t[:320].rsplit(" ", 1)[0]) + " ..."
+    d = datetime.date.fromisoformat(m.group(1))
+    return "- **Amendment %d** (%d %s %d): %s" % (a, d.day, d.strftime("%b"), d.year, t.rstrip(" ;,.") + ".")
+FRONT = ("# How to read this file\n\n"
+ "This file holds the dated record behind the paper: what was planned, what changed, when each change was made relative to the results it affects, "
+ "and how every analysis is classified. It has three parts.\n\n"
+ "**Part 0, analysis classification.** One row per analysis, with where it is reported in the paper, the amendments that govern it, its dates, "
+ "its timing relative to the affected results, and its class: confirmatory, planned sensitivity or post hoc.\n\n"
+ "**Part 1, deviations from the plan.** One row per amendment, with its date, what it changed, the timing the plan states, its timing relative to "
+ "the results and its effect on the replication labels. It also lists the pre-specified items that were not run.\n\n"
+ "**Part 2, the analysis plan with all amendments, unedited.** Reproduced exactly as committed, so the dated record stands as it was written. "
+ "Nothing in Part 2 has been reworded for this submission. Where Part 2 and the amendment records say \"eight claims\" they mean the eight rows of "
+ "the 48.1 table: the seven matched claims testable in two independent cohorts plus *Sharpea*, a cross-phenotype transfer that Amendment 48 grouped "
+ "with them. No target in either group met the replication criterion.\n\n"
+ "Section and figure numbers in Part 0 are those of the submitted manuscript.\n\n"
+ "## Contents\n\n"
+ "- Part 0. Analysis classification (Amendment 48.10)\n"
+ "- Part 1. Deviation table, including the pre-specified items not run\n"
+ "- Part 2. Analysis plan with all amendments (unedited)\n\n"
+ "The amendments the manuscript names, each with its timing and its effect on the labels in Part 1:\n\n" + "\n".join(amd_entry(a) for a in AMD) + "\n\n")
+md = FRONT + cls_md.rstrip() + "\n\n" + part1 + "\n\n# Part 2. Analysis plan with all amendments (unedited)\n\n" + part2
 with tempfile.TemporaryDirectory() as td:
     src = os.path.join(td, "af3.md"); open(src, "w", encoding="utf-8").write(md)
     ref = os.path.join(td, "reference.docx"); shutil.copy(os.path.join(D17, "Additional_file_3_analysis_plan.docx"), ref)
