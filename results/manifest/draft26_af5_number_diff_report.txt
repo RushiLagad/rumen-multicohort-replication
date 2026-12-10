@@ -1,0 +1,175 @@
+# Number diff: AF5_check.docx (MD5 1c464c2ca51bb1002d8e058015cbfc56) against draft26_af5_numbers.tsv, outputs at commit a1e7d078
+numbers in the text: 299; excluded by rule: 74; manifest rows: 299; matched and recomputed: 299
+mismatches: 0; numbers with no manifest row: 0; manifest rows no longer in the text: 0
+
+## Per section (numbers in text / matched to a manifest row)
+Supplementary methods: 50 / 50
+Supplementary results: 201 / 201
+Tables: 48 / 48
+
+## Mismatches
+
+## Numbers with no manifest row
+
+## Manifest rows no longer in the text
+
+## Spelled-out numbers (not extracted, so not checked by this script; listed for a reading check)
+Supplementary methods | Coverage evaluation | p1 s3	two	ge, averaged over the targets tested in two or more cohorts, of at least 0.93, both
+Supplementary methods | Coverage evaluation | p1 s5	two	rator for reference, that coverage plus two Monte Carlo standard errors be at least
+Supplementary methods | Coverage evaluation | p1 s8	zero	 compositional dependence between taxa, zero inflation or taxonomic misclassificatio
+Supplementary methods | Coverage evaluation | p1 s10	two	With two or three cohorts τ is itself estimated 
+Supplementary methods | Coverage evaluation | p1 s10	three	With two or three cohorts τ is itself estimated imprecise
+Supplementary methods | Late analyses | p1 s1	Four	Four analyses named in plan version 1.0 or i
+Supplementary methods | Late analyses | p1 s4	four	pooled by REML and corrected across the four indices; because the plan did not recor
+Supplementary methods | Late analyses | p1 s4	two	ecord their direction, these tests were two-sided.
+Supplementary methods | Late analyses | p1 s6	Three	Three further checks, also run after all prim
+Supplementary methods | Late analyses | p1 s10	two	each target’s CLR abundance between the two data types.
+Supplementary methods | Late analyses | p2 s1	four	CLR re-derivation of the labels and the four-cohort CLR analysis described in the ma
+Supplementary methods | Late analyses | p3 s1	nine	fore any of its analyses was run, added nine late analyses, each with a reading fixe
+Supplementary methods | Late analyses | p3 s1	two	 3): for the matched claims testable in two or more independent cohorts, each cohor
+Supplementary methods | Late analyses | p3 s1	two	t’s estimate, a pattern classification, two secondary criteria reported beside the 
+Supplementary methods | Late analyses | p3 s1	two	lter (diff_robust); a comparison of the two dairy cohorts on a common set of genera
+Supplementary methods | Late analyses | p3 s1	seven	ol; random-effects meta-analysis of the seven Wallace farms with 95% prediction inter
+Supplementary methods | Late analyses | p3 s1	zero	prediction intervals; a 12-cell grid of zero handling (pseudocounts 0.1, 0.5 and 1, 
+Supplementary methods | Late analyses | p3 s1	one	sent in at least 90% of animals); leave-one-animal-out refits in the 30 Charolais a
+Supplementary methods | Late analyses | p3 s2	Two	Two coding errors found during the run were
+Supplementary methods | Deviations from the plan | p1 s5	One	One amendment number (4) has no recorded te
+Supplementary methods | Deviations from the plan | p1 s5	three	 reported classified-read fractions for three Nelore samples, and no analysis depends
+Supplementary methods | Deviations from the plan | p1 s6	Four	Four analyses named in plan version 1.0 or A
+Supplementary methods | Deviations from the plan | p1 s10	Three	Three further checks of transfer, calibration
+Supplementary methods | Deviations from the plan | p1 s13	two	9, written after all results, corrected two transcription errors found in a final c
+Supplementary methods | Deviations from the plan | p1 s15	one	iffers between analysis versions is the one reported for Eubacterium.
+Supplementary results | ANCOM-BC2 configuration, sensitivity fil | p1 s4	zero	Structural-zero detection, defined only for a grouping 
+Supplementary results | ANCOM-BC2 configuration, sensitivity fil | p1 s6	seven	 empirical permutation p values for the seven matched claims and the Sharpea transfer
+Supplementary results | ANCOM-BC2 configuration, sensitivity fil | p1 s8	two	The two exceptions, unclassified Methanomassili
+Supplementary results | ANCOM-BC2 configuration, sensitivity fil | p1 s9	one	rts; only Selenomonas in Alberta did in one (empirical 0.005; Student-t 0.006).
+Supplementary results | ANCOM-BC2 configuration, sensitivity fil | p1 s10	two	 all 61 primary target-cohort tests the two p values disagreed at 0.05 in three wit
+Supplementary results | ANCOM-BC2 configuration, sensitivity fil | p1 s10	three	s the two p values disagreed at 0.05 in three with the Student-t reference (two with 
+Supplementary results | ANCOM-BC2 configuration, sensitivity fil | p1 s10	two	 in three with the Student-t reference (two with a normal reference): the two Charo
+Supplementary results | ANCOM-BC2 configuration, sensitivity fil | p1 s10	two	ence (two with a normal reference): the two Charolais estimates above and Coprococc
+Supplementary results | Coverage of the interval procedures | p1 s3	three	coverage 85.8% for pooling alone in the three-cohort beef configuration at r = 0.20, 
+Supplementary results | Coverage of the interval procedures | p1 s5	Seventeen	Seventeen of the 18 pooled primary targets met th
+Supplementary results | Coverage of the interval procedures | p1 s5	one	ted heterogeneity, as were all 15 leave-one-cohort-out pools at τ ≤ 0.10; RFI Metha
+Supplementary results | Coverage of the interval procedures | p1 s6	two	 price of valid coverage is width: with two or three cohorts, modified Knapp-Hartun
+Supplementary results | Coverage of the interval procedures | p1 s6	three	of valid coverage is width: with two or three cohorts, modified Knapp-Hartung interva
+Supplementary results | Robustness of the interval exclusions fo | p1 s1	three	n and animal-omission check (post hoc); three Charolais targets could not be assessed
+Supplementary results | Robustness of the interval exclusions fo | p1 s2	two	The two pooled ones held in all 12 combinations
+Supplementary results | Robustness of the interval exclusions fo | p1 s2	zero	led ones held in all 12 combinations of zero handling and CLR reference and with exa
+Supplementary results | Robustness of the interval exclusions fo | p1 s3	six	All six Charolais ones held in all 12 transform
+Supplementary results | Robustness of the interval exclusions fo | p1 s3	one	ransformation cells and in all 30 leave-one-animal-out refits; Acidaminococcus, Pse
+Supplementary results | Robustness of the interval exclusions fo | p1 s5	five	The five Charolais r = 0.15 exclusions were less
+Supplementary results | Robustness of the interval exclusions fo | p1 s6	two	idaminococcus in every refit but not in two transformation cells, and Comamonas and
+Supplementary results | Robustness of the interval exclusions fo | p1 s6	two	 both checks (11 of 30 refits each, and two and four transformation cells).
+Supplementary results | Robustness of the interval exclusions fo | p1 s6	four	ecks (11 of 30 refits each, and two and four transformation cells).
+Supplementary results | Robustness of the interval exclusions fo | p1 s7	Three	Three of them are marginal, with bounds in th
+Supplementary results | Four-cohort feed efficiency sensitivity  | p1 s2	four	 0.30 and 3 exclude r = 0.15, but these four-cohort configurations fell below the co
+Supplementary results | Four-cohort feed efficiency sensitivity  | p1 s3	four	Among the four-cohort pools that met the coverage rule
+Supplementary results | Replication labels across analysis versi | p1 s1	zero	s, the number of replicated targets was zero in both arms (Table S2).
+Supplementary results | Replication labels across analysis versi | p1 s2	eight	For feed efficiency the eight versions were uncalibrated and calibrat
+Supplementary results | Replication labels across analysis versi | p1 s2	two	 uncalibrated and calibrated, each with two treatments of the Alberta animals; the 
+Supplementary results | Replication labels across analysis versi | p1 s2	four	 treatments of the Alberta animals; the four-cohort analysis adding Wallace RFI; the
+Supplementary results | Replication labels across analysis versi | p1 s3	eleven	For methane the eleven versions were the primary analysis, the
+Supplementary results | Replication labels across analysis versi | p2 s5	one	man-Lane p values for targets tested in one cohort, and REML-Wald pooling reproduce
+Supplementary results | Replication labels across analysis versi | p2 s6	One	One label, RFI Methanobrevibacter (not repl
+Supplementary results | Replication labels across analysis versi | p3 s1	six	 27 pooled feed efficiency effects; the six disagreements were near-zero estimates,
+Supplementary results | Replication labels across analysis versi | p3 s1	zero	ffects; the six disagreements were near-zero estimates, mostly from the 30-animal co
+Supplementary results | Replication labels across analysis versi | p4 s1	One	One label changed.
+Supplementary results | Replication labels across analysis versi | p4 s3	two	Before calibration the two estimators agreed (W = −3.55 and −3.86)
+Supplementary results | Replication labels across analysis versi | p4 s3	three	rmutation null for this genus was about three times wider.
+Supplementary results | Replication labels across analysis versi | p5 s1	One	One earlier interpretation also depended on
+Supplementary results | LinDA, ALDEx2, Hedges’ g and diversity t | p1 s1	Two	Two further compositional methods, run afte
+Supplementary results | LinDA, ALDEx2, Hedges’ g and diversity t | p2 s2	one	the direction opposite to the published one, consistent with its pooled estimate; t
+Supplementary results | LinDA, ALDEx2, Hedges’ g and diversity t | p2 s3	four	None of the four diversity differences reported by Li et
+Supplementary results | LinDA, ALDEx2, Hedges’ g and diversity t | p2 s3	three	enness and the bacterial Shannon index (three cohorts), and −0.16 and −0.12 for archa
+Supplementary results | LinDA, ALDEx2, Hedges’ g and diversity t | p2 s3	four	ais metatranscriptome (q = 0.61 for all four); all four pooled estimates had the opp
+Supplementary results | LinDA, ALDEx2, Hedges’ g and diversity t | p2 s3	four	nscriptome (q = 0.61 for all four); all four pooled estimates had the opposite sign 
+Supplementary results | Positive controls, planted effects and t | p1 s2	seven	arman ρ = 0.29; 46 shared genera), with seven genera nominally significant in the sam
+Supplementary results | Positive controls, planted effects and t | p1 s3	one	p value; because the genus estimates of one table share its animals, we treat the a
+Supplementary results | Positive controls, planted effects and t | p1 s6	two	Between the two dairy cohorts, by contrast, even covari
+Supplementary results | Positive controls, planted effects and t | p2 s4	two	In the two large cohorts an effect of 0.25 corresp
+Supplementary results | Positive controls, planted effects and t | p2 s4	one	edian calibrated partial r of 0.17, and one of 0.5 to about 0.31, close to the r = 
+Tables | Table 1 | p0 c3	one	Most genera at q < 0.05 in one shuffle
+Tables |  | p4 s1	two	 uncalibrated and calibrated, each with two treatments of the Alberta animals; the 
+Tables |  | p4 s1	four	 treatments of the Alberta animals; the four-cohort analysis adding Wallace RFI; the
+Tables |  | p4 s3	one	labelled replicated in any version; the one label that changed was that of Eubacter
+
+## Excluded by rule (counts, then every excluded number)
+figure/table/file/amendment number: 56
+reference: 7
+version or release: 5
+unit attached (16S, CH4, 1/D): 4
+software name or version: 2
+figure/table/file/amendment number	46	Supplementary methods	Amendment 46 used 1,000 rep
+figure/table/file/amendment number	47	Supplementary methods	Amendment 47, written after
+version or release	1.0	Supplementary methods	nalyses named in plan version 1.0 or in Amendmen
+figure/table/file/amendment number	14	Supplementary methods	n version 1.0 or in Amendment 14 were run only 
+figure/table/file/amendment number	44	Supplementary methods	ults had been seen (Amendment 44), and their ou
+software name or version	1.4	Supplementary methods	LinDA (MicrobiomeStat 1.4) [51] and ALDE
+reference	51	Supplementary methods	LinDA (MicrobiomeStat 1.4) [51] and ALDEx2 1.
+version or release	1.34	Supplementary methods	iomeStat 1.4) [51] and ALDEx2 1.34.0 [52] (128 Mo
+reference	52	Supplementary methods	 1.4) [51] and ALDEx2 1.34.0 [52] (128 Monte Ca
+reference	53	Supplementary methods	s binary contrast, Hedges’ g [53] was computed 
+reference	6	Supplementary methods	rences reported by Li et al. [6] (bacterial Sh
+figure/table/file/amendment number	49	Supplementary methods	in its place before Amendment 49, is reported a
+figure/table/file/amendment number	45	Supplementary methods	d as late analyses (Amendment 45), address obje
+unit attached (16S, CH4, 1/D)	16	Supplementary methods	atranscriptome (GTDB) and the 16S rRNA gene dat
+figure/table/file/amendment number	46	Supplementary methods	hods were added by Amendments 46 and 47, after 
+figure/table/file/amendment number	47	Supplementary methods	re added by Amendments 46 and 47, after all pri
+figure/table/file/amendment number	3	Supplementary methods	(plan text in Additional file 3).
+figure/table/file/amendment number	46	Supplementary methods	rst coverage run of Amendment 46 contained a si
+figure/table/file/amendment number	47	Supplementary methods	nd the first run of Amendment 47 stopped at its
+figure/table/file/amendment number	3	Supplementary methods	e recorded in Additional file 3.
+figure/table/file/amendment number	48	Supplementary methods	Amendment 48, also written 
+figure/table/file/amendment number	3	Supplementary methods	d in advance (Additional file 3): for the matc
+figure/table/file/amendment number	3	Supplementary methods	outputs kept (Additional file 3).
+figure/table/file/amendment number	3	Supplementary methods	endments, and Additional file 3 lists each wit
+figure/table/file/amendment number	15	Supplementary methods	 discovery animals (Amendment 15); the expansio
+figure/table/file/amendment number	19	Supplementary methods	rts was downloaded (Amendment 19); the correcti
+unit attached (16S, CH4, 1/D)	16	Supplementary methods	he correction of family-level 16S rRNA gene tar
+figure/table/file/amendment number	35	Supplementary methods	 versions reported (Amendment 35); permutation 
+figure/table/file/amendment number	37	Supplementary methods	re any methane fit (Amendment 37); the switch o
+figure/table/file/amendment number	39	Supplementary methods	ughter-batch codes (Amendment 39); and the 16S 
+unit attached (16S, CH4, 1/D)	16	Supplementary methods	codes (Amendment 39); and the 16S rRNA gene pos
+figure/table/file/amendment number	38	Supplementary methods	stimator analyses (Amendments 38 and 40 to 42),
+figure/table/file/amendment number	40	Supplementary methods	r analyses (Amendments 38 and 40 to 42), each c
+figure/table/file/amendment number	42	Supplementary methods	yses (Amendments 38 and 40 to 42), each committ
+figure/table/file/amendment number	42	Supplementary methods	ange had been seen (Amendment 42 addendum).
+figure/table/file/amendment number	5	Supplementary methods	s no recorded text; Amendment 5 states that it
+version or release	1.0	Supplementary methods	nalyses named in plan version 1.0 or Amendment 1
+figure/table/file/amendment number	14	Supplementary methods	plan version 1.0 or Amendment 14 (ALDEx2, LinDA
+figure/table/file/amendment number	14	Supplementary methods	tivity estimator in Amendment 14, was also run 
+figure/table/file/amendment number	42	Supplementary methods	he primary results (Amendment 42).
+figure/table/file/amendment number	19	Supplementary methods	Amendments 19, 37, 38 and 40
+figure/table/file/amendment number	37	Supplementary methods	Amendments 19, 37, 38 and 40 dep
+figure/table/file/amendment number	38	Supplementary methods	Amendments 19, 37, 38 and 40 depart 
+figure/table/file/amendment number	40	Supplementary methods	Amendments 19, 37, 38 and 40 depart from Se
+figure/table/file/amendment number	12	Supplementary methods	38 and 40 depart from Section 12 of plan versio
+version or release	1.0	Supplementary methods	om Section 12 of plan version 1.0, which ruled o
+version or release	1.0	Supplementary methods	 cohort named in plan version 1.0 (PRJNA448333) 
+figure/table/file/amendment number	20	Supplementary methods	ould not be traced (Amendment 20).
+figure/table/file/amendment number	45	Supplementary methods	ults had been seen (Amendment 45); they change 
+figure/table/file/amendment number	46	Supplementary methods	Amendments 46 and 47, writte
+figure/table/file/amendment number	47	Supplementary methods	Amendments 46 and 47, written after
+figure/table/file/amendment number	48	Supplementary methods	Amendment 48, also written 
+figure/table/file/amendment number	49	Supplementary methods	Amendment 49, written after
+reference	6	Supplementary methods	 in low-RFI Charolais steers [6] but which the
+figure/table/file/amendment number	1	Supplementary methods	n is kept in Additional files 1 and 2.
+figure/table/file/amendment number	2	Supplementary methods	ept in Additional files 1 and 2.
+figure/table/file/amendment number	49	Supplementary methods	 of T3 corrected by Amendment 49, the only labe
+software name or version	2.4	Supplementary results	The trait fits used ANCOMBC 2.4.0 with group =
+figure/table/file/amendment number	3	Supplementary results	the Sharpea transfer of Table 3 (Additional fi
+figure/table/file/amendment number	2	Supplementary results	r of Table 3 (Additional file 2).
+figure/table/file/amendment number	2	Supplementary results	ed direction (Additional file 2; [25]).
+reference	25	Supplementary results	irection (Additional file 2; [25]).
+figure/table/file/amendment number	3	Supplementary results	ervals are conservative (Fig. 3).
+reference	6	Supplementary results	rences reported by Li et al. [6] was supported
+figure/table/file/amendment number	49	Supplementary results	ex, computed before Amendment 49 in place of Si
+unit attached (16S, CH4, 1/D)	16	Supplementary results	anscriptome (GTDB) and in the 16S rRNA gene dat
+figure/table/file/amendment number	4	Supplementary results	k and −0.37 for methane (Fig. 4b, c).
+figure/table/file/amendment number	47	Tables	ll replicates each (Amendment 47).
+figure/table/file/amendment number	39	Tables	nimal table (before Amendment 39).
+figure/table/file/amendment number	1	Tables	an differ slightly from Table 1.
+figure/table/file/amendment number	5	Tables	 at q < 0.05 here and in Fig. 5a apply BH to t
+figure/table/file/amendment number	48	Tables	se genera only; the Amendment 48 filtered-null 
+figure/table/file/amendment number	2	Tables	ll summary in Additional file 2 counts ANCOM-B
+figure/table/file/amendment number	47	Tables	pp-Hartung pooling (Amendment 47), no target wa
