@@ -151,9 +151,7 @@ L$est <- factor(L$est, c("CLR", "Calibrated primary", "Pooled"))
 L <- L %>% mutate(co=match(cohort, c("Nelore", "Charolais", "Alberta", "Difford", "Wallace", "Pooled (modified Knapp-Hartung, CLR)"))) %>% arrange(claim, co, est)
 lv <- c(as.vector(t(outer(c("Nelore", "Charolais", "Alberta", "Difford", "Wallace"), c("CLR", "ANCOM-BC2", "log-ratio linear model"), paste, sep=", "))), "Pooled, modified Knapp-Hartung (CLR)")
 stopifnot(all(L$row %in% lv)); L$row <- factor(L$row, rev(lv))
-XTRA <- c(S1="; cross-phenotype transfer")   # draft 26: short tag on the strip; the full sentence is in the caption (the long form overran the page)
-strip_lab <- function(ids) sapply(ids, function(i) paste0(lab_expr(i, tgt[[i]], sep="  "), "*",
-  q(paste0("   pattern: ", pat[[i]], if (i %in% names(XTRA)) XTRA[[i]] else ""))))
+strip_lab <- function(ids) sapply(ids, function(i) paste0(lab_expr(i, tgt[[i]], sep="  "), "*", q(paste0("   pattern: ", pat[[i]]))))
 L$claim_e <- factor(strip_lab(as.character(L$claim)), strip_lab(ord))
 stopifnot(all(table(L$claim) == 5))
 EL <- c("CLR", "Calibrated ANCOM-BC2 (M1: calibrated linear model of the log ratio)", "Pooled, modified Knapp-Hartung")
@@ -163,17 +161,10 @@ pa <- ggplot(L, aes(r, row)) +
   geom_errorbarh(aes(xmin=xl, xmax=xh, colour=est), height=0, linewidth=0.8) + geom_point(aes(colour=est, shape=est), size=1.7, fill=bg, stroke=0.7) +
   facet_wrap(~claim_e, ncol=1, scales="free_y", labeller=label_parsed) +
   scale_x_continuous(limits=c(-1, 1), breaks=seq(-1, 1, 0.25), labels=function(b) mnum(b, "%.2f"), expand=expansion(0)) +
-  scale_colour_manual(values=c("CLR"=ink, "Calibrated primary"=ink2, "Pooled"=ink), labels=EL) +   # draft 26: black and white, as the main figures; the shapes carry the estimator
+  scale_colour_manual(values=c("CLR"=blue, "Calibrated primary"=orange, "Pooled"=ink), labels=EL) +
   scale_shape_manual(values=c("CLR"=16, "Calibrated primary"=17, "Pooled"=23), labels=EL) +
-  labs(x="Partial r, oriented so positive = the published direction (95% intervals)", y=NULL,
-       caption=paste(strwrap(paste0(   # draft 26: define the bands and the patterns on the page itself
-         "Shaded bands mark the benchmark effects r = 0.15 to 0.30 (light) and r \u2265 0.30 (darker) in the published direction. ",
-         "Patterns, as defined in Table 3: one cohort, at least one cohort interval excludes 0 in the published direction and another does not; ",
-         "against, every cohort estimate is opposite to the published direction; bounded, every cohort interval excludes r = 0.15 in the ",
-         "published direction; discordant, cohort estimates differ in sign; inconclusive, all other cases. ",
-         "S1 Sharpea is a cross-phenotype transfer and is not one of the seven matched claims. Each claim is shown under both ",
-         "estimators; no claim met the replication criterion."), width=105), collapse="\n")) +
-  theme_f + theme(panel.grid.major.y=element_blank(), strip.text=element_text(hjust=0, size=7.4, colour=ink), panel.spacing=unit(6, "pt"), axis.text.y=element_text(size=7), plot.caption=element_text(hjust=0, size=6.6, colour=ink2, lineheight=1.2, margin=margin(t=7)), plot.margin=margin(5.5, 14, 5.5, 5.5)) +
+  labs(x="Partial r, oriented so positive = the published direction (95% intervals)", y=NULL) +
+  theme_f + theme(panel.grid.major.y=element_blank(), strip.text=element_text(hjust=0, size=7.4, colour=ink), panel.spacing=unit(6, "pt"), axis.text.y=element_text(size=7), plot.margin=margin(5.5, 14, 5.5, 5.5)) +
   guides(colour=guide_legend(ncol=1), shape=guide_legend(ncol=1))
 save2(pa, "af4_eight_claims", W170, 225 / 25.4)
 
