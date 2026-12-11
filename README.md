@@ -4,7 +4,7 @@ Rushikesh R. Lagad and Aranyak Goswami, Department of Animal Science and Center 
 
 Many studies have reported rumen microbes linked to feed efficiency or to methane emissions in cattle. Most of these links come from a single herd, and few have been tested again in other animals. This repository holds the code, analysis plan, results and figures for a study that took those published claims as they were reported, fixed in advance how each one would be tested, and tested them in five public cohorts (about 2,400 cattle) that played no part in the original discoveries.
 
-**Status.** Manuscript prepared for submission to *Microbiome*, December 2026; not yet peer reviewed. The archived version is `v1.0.9-submission` on Zenodo: https://doi.org/10.5281/zenodo.25066771 (all versions: https://doi.org/10.5281/zenodo.24170173). The colour figures, the Additional files for submission and one post hoc test (Amendment 50) were added after that version and will be in the next archived release. The full release history is in [`docs/VERSION_HISTORY.md`](docs/VERSION_HISTORY.md).
+**Status.** Manuscript prepared for submission to *Microbiome*, December 2026; not yet peer reviewed. The archived version is `v1.0.10-submission` on Zenodo: https://doi.org/10.5281/zenodo.25101276 (all versions: https://doi.org/10.5281/zenodo.24170173). It adds the colour figures, the Additional files as submitted, one post hoc test (Amendment 50) and this README to `v1.0.9-submission`, which remains on Zenodo. The full release history is in [`docs/VERSION_HISTORY.md`](docs/VERSION_HISTORY.md).
 
 ## Main findings
 
@@ -91,7 +91,7 @@ The software environments are in `env/`: the analysis in R 4.3.3 with ANCOM-BC2 
 Four sets of files are too large for GitHub and are archived on Zenodo; unpack them at the repository root:
 
 - the GTDB genus and species count tables for the Nelore and Charolais metagenomes and metatranscriptomes (`profiles_gtdb_full/`);
-- the permutation null fits behind the untargeted genus scan, Figure 3 and the spike-in check (`results/scan_null/`, about 470 MB);
+- the permutation null fits behind the untargeted genus scan, the ANCOM-BC2 calibration of Figure 5 and the spike-in check (`results/scan_null/`, about 470 MB);
 - the ANCOM-BC2 output files of the Amendment 46 Freedman-Lane runs (`results/late_a46/ancombc2_fl/`);
 - the read-processing record of the shotgun cohorts (quality control, host removal, Kraken 2 and Bracken reports).
 
