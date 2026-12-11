@@ -25,6 +25,11 @@ Scripts are numbered in the order they were written, which follows the order of 
 | 148 | Sample map: every deposit run to its BioSample, animal and count-table column, with the reason when a run was not analysed (results/sample_map/) |
 | 149 | Amendment 49 (corrections of the record, 29 Nov): rebuilds the direction-dependent tables with the corrected T3 direction and checks they reproduce the originals with the earlier keys (mode build); compares every Amendment 49 file with its original (mode diff). With A49=1, 128, 134, 141, 144 and 146 write the corrected files to results/late_a49/ (inputs listed in a49_redirect.tsv), and 105 and 107 rerun the diversity indices with archaeal Simpson evenness |
 | 150, 150b, 150c, 150d | Full number diff (DRAFT22_NOTES item 1, DRAFT23_NOTES item 7): 150 extracts every number from the manuscript .docx (exclusions by rule, printed), matches each to its row in results/manifest/draft*_all_numbers.tsv by section, sentence or table cell, recomputes the printed value from the source cell with the row's rule, and reports mismatches, numbers with no row and rows no longer in the text; 150b built the draft 22 manifest and 150c moved it to draft 23 (new locations, Amendment 49 sources, changed and new numbers), and 150d moves a manifest to a later draft when only wording changes (draft 24); the reports are results/manifest/draft22_, draft23_ and draft24_number_diff_report.txt |
+| 160 | Figures 1 to 5 and Additional file 4 in black and white, from stored outputs (results/figures_draft26/) |
+| 161 | Additional files 1 to 3 for draft 26, with reading guides (results/additional_files_draft26/) |
+| 162 | Figures 1 to 5 and Additional file 4 in colour for the journal, PDF and 600 dpi PNG (results/figures_colour/) |
+| 163 | Post hoc test of the Li et al. phylum targets (Firmicutes, Chloroflexi) in the 567 Alberta animals, Amendment 50 (results/late_posthoc_alberta_phylum/) |
+| 164 | Additional files 1, 2, 3 and 5 as submitted (results/additional_files_submission/) |
 | lib_replication.R | Shared pooling and labelling functions |
 | lib_clr.R | Shared functions for the second method (centred log-ratio with linear models) |
 | lib_late.R | Shared functions for the late analyses (Amendment 44), called from 21, 65 and 81 |
