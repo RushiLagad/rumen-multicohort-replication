@@ -1,0 +1,469 @@
+# Number diff: ms_r2_clean.docx (MD5 0f78d3a8a6891f30a5a0ec46eab5df6c) against /tmp/r2/manifest_r2.tsv, outputs at commit fa048bf2
+numbers in the text: 705; excluded by rule: 206; manifest rows: 705; matched and recomputed: 705
+mismatches: 0; numbers with no manifest row: 0; manifest rows no longer in the text: 0
+
+## Per section (numbers in text / matched to a manifest row)
+Abstract: 28 / 28
+Background: 1 / 1
+Methods: 57 / 57
+Results: 358 / 358
+Discussion: 52 / 52
+Conclusions: 5 / 5
+Figures: 56 / 56
+Tables: 148 / 148
+
+## Mismatches
+
+## Numbers with no manifest row
+
+## Manifest rows no longer in the text
+
+## Spelled-out numbers (not extracted, so not checked by this script; listed for a reading check)
+Abstract |  | p1 s1	one	 and mitigation, but most were found in one herd and rarely retested.
+Abstract |  | p2 s1	five	Results: We analysed five cohorts (about 2,400 cattle): three bee
+Abstract |  | p2 s1	three	ysed five cohorts (about 2,400 cattle): three beef cohorts with residual feed intake 
+Abstract |  | p2 s1	two	mes and 567 16S rRNA gene profiles) and two dairy cohorts with methane output (749 
+Abstract |  | p2 s2	two	ndent test cohort, 7 could be tested in two, and none met the criterion.
+Abstract |  | p2 s3	zero	 most estimates were imprecise and near zero, and both dairy cohorts bounded an arch
+Abstract |  | p2 s3	zero	 ratio’s daily-methane association near zero.
+Abstract |  | p2 s4	six	2 of these 14 rested on single cohorts, six on 30 Charolais animals.
+Abstract |  | p2 s5	one	In one dairy cohort an untargeted CLR scan fou
+Abstract |  | p2 s6	two	nera significant at nominal p < 0.05 in two tables and 4 to 10% in three, so its st
+Abstract |  | p2 s6	three	 p < 0.05 in two tables and 4 to 10% in three, so its statistics were rescaled by per
+Abstract |  | p3 s1	twice	erd associations could rarely be tested twice; none that could met the replication cr
+Background |  | p2 s1	one	a few dozen animals, analysed once with one pipeline.
+Background |  | p2 s4	one	A taxon that tracks a trait in one herd may therefore not track it in anot
+Background |  | p3 s2	Three	Three beef cohorts carry residual feed intake
+Background |  | p3 s2	two	 or 16S rRNA gene data [7, 13, 14], and two large dairy cohorts carry individual me
+Background |  | p3 s4	five	A recent analysis of 2,496 cattle from five countries found co-abundance signatures
+Background |  | p3 s6	two	A machine-learning re-analysis of the two dairy cohorts used here found herd loca
+Background |  | p3 s7	one	 studies while many are not specific to one disease [22], and that the association 
+Background |  | p4 s1	three	We asked three questions.
+Background |  | p4 s5	one	asked whether associations found within one dairy cohort are supported in the other
+Background |  | p4 s8	three	scaled by its own permutation null, and three other compositional methods were run be
+Background |  | p4 s9	twice	 cohort estimates for the claims tested twice.
+Methods | Analysis plan | p1 s4	four	 of the new cohorts was downloaded, and four changes depart from the plan’s own list
+Methods | Analysis plan | p1 s6	twice	ern classification of the claims tested twice, the comparison of the two dairy cohort
+Methods | Analysis plan | p1 s6	two	ims tested twice, the comparison of the two dairy cohorts, the per-farm analyses in
+Methods | Analysis plan | p1 s6	two	 the end of this section, and a test of two phylum targets in Alberta that the plan
+Methods | Cohorts and phenotypes | p1 s1	Five	Five public cohorts were analysed (Table 1).
+Methods | Cohorts and phenotypes | p1 s7	two	Methane was measured differently in the two dairy cohorts.
+Methods | Cohorts and phenotypes | p1 s8	one	ividually during automated milking over one week, and daily emission was estimated 
+Methods | Read processing | p1 s7	one	 animal: where a deposit held more than one run for an animal (duplicate metatransc
+Methods | Read processing | p1 s7	one	l (duplicate metatranscriptome runs for one Charolais animal, additional flowcells 
+Methods | Read processing | p1 s7	two	al, additional flowcells in Difford and two sequencing rounds in Wallace), the runs
+Methods | Targets, evidence categories and target  | p1 s3	six	association or published direction (the six canonical taxa); cross-site transfers, 
+Methods | Targets, evidence categories and target  | p1 s3	two	onical taxa); cross-site transfers, the two Nelore RFI genera reported in feces (Su
+Methods | Targets, evidence categories and target  | p1 s6	one	t, and the Charolais design is the only one here that also compares extreme groups.
+Methods | Targets, evidence categories and target  | p2 s1	six	The feed efficiency targets were six taxa reported by Li et al. [6] (target 
+Methods | Targets, evidence categories and target  | p2 s1	six	ore discovery study [13] (codes N), and six canonical rumen taxa (codes C: Methanob
+Methods | Targets, evidence categories and target  | p2 s2	three	The methane targets were three primary targets reported in more than o
+Methods | Targets, evidence categories and target  | p2 s2	one	e primary targets reported in more than one country (codes M: the M. gottschalkii t
+Methods | Targets, evidence categories and target  | p2 s2	one	on, and total archaea, reported without one) [5, 8, 10], three secondary genera (co
+Methods | Targets, evidence categories and target  | p2 s2	three	haea, reported without one) [5, 8, 10], three secondary genera (codes S: Sharpea, Kan
+Methods | Targets, evidence categories and target  | p3 s2	one	nd multi-genus targets were summed into one feature.
+Methods | Targets, evidence categories and target  | p3 s4	one	quences, requiring a margin of at least one mismatch.
+Methods | Detection checks | p1 s3	one	The pass rule was at least one genus at a Benjamini-Hochberg q below 0
+Methods | Cohort models and effect-size estimands | p1 s3	five	by sex by collection date, groups under five animals excluded) and breed; Difford, h
+Methods | Cohort models and effect-size estimands | p1 s5	two	In the two dairy tables, the multi-genus targets (
+Methods | Cohort models and effect-size estimands | p1 s5	twice	those reads entered the ANCOM-BC2 model twice (one or two of about 105 features per t
+Methods | Cohort models and effect-size estimands | p1 s5	one	eads entered the ANCOM-BC2 model twice (one or two of about 105 features per table)
+Methods | Cohort models and effect-size estimands | p1 s5	two	tered the ANCOM-BC2 model twice (one or two of about 105 features per table); in th
+Methods | Cohort models and effect-size estimands | p1 s7	one	The clade ratio was the one target not fitted by ANCOM-BC2: it was 
+Methods | Calibration and permutation procedures | p1 s4	one	 the rescaled W: for a target tested in one cohort, including a leave-one-cohort-ou
+Methods | Calibration and permutation procedures | p1 s4	one	tested in one cohort, including a leave-one-cohort-out analysis reduced to one coho
+Methods | Calibration and permutation procedures | p1 s4	one	eave-one-cohort-out analysis reduced to one cohort, the Student-t p value of W on t
+Methods | Calibration and permutation procedures | p1 s4	two	rees of freedom; for a target tested in two or more cohorts, the p value of a REML 
+Methods | Pooling, replication criterion and inter | p1 s2	one	the published direction and every leave-one-cohort-out estimate kept both; the othe
+Methods | Pooling, replication criterion and inter | p1 s7	one	eedom for k cohorts; a target tested in one cohort keeps that cohort’s interval.
+Methods | Pooling, replication criterion and inter | p1 s11	one	published-direction check and the leave-one-cohort-out check; these labels are repo
+Methods | Coverage evaluation | p1 s2	two	rator for reference, that coverage plus two Monte Carlo standard errors be at least
+Methods | Coverage evaluation | p1 s4	zero	 compositional dependence between taxa, zero inflation or taxonomic misclassificatio
+Methods | Exploratory and sensitivity analyses | p1 s6	seven	Farm stability in Wallace used seven leave-one-farm-out refits, each compare
+Methods | Exploratory and sensitivity analyses | p1 s6	one	m stability in Wallace used seven leave-one-farm-out refits, each compared with the
+Methods | Exploratory and sensitivity analyses | p1 s8	four	The four-cohort RFI sensitivity analysis was rep
+Methods | Timing of analyses and deviations from t | p1 s1	Four	Four analyses named in plan version 1.0 or i
+Methods | Timing of analyses and deviations from t | p1 s3	two	eck against the source papers corrected two transcription errors: the published dir
+Methods | Timing of analyses and deviations from t | p1 s7	one	iffers between analysis versions is the one reported for Eubacterium.
+Results | Five cohorts gave 38 testable targets, o | p1 s1	five	All five cohorts detected a strong design contra
+Results | Five cohorts gave 38 testable targets, o | p1 s2	one	ith at least 10% prevalence in at least one replication cohort; of the methane targ
+Results | Five cohorts gave 38 testable targets, o | p1 s5	Fourteen	Fourteen RFI targets were testable in one indepe
+Results | Five cohorts gave 38 testable targets, o | p1 s5	one	Fourteen RFI targets were testable in one independent cohort, 8 in two and 5 in t
+Results | Five cohorts gave 38 testable targets, o | p1 s5	two	estable in one independent cohort, 8 in two and 5 in three; 6 methane targets were 
+Results | Five cohorts gave 38 testable targets, o | p1 s5	three	e independent cohort, 8 in two and 5 in three; 6 methane targets were testable in one
+Results | Five cohorts gave 38 testable targets, o | p1 s5	one	ree; 6 methane targets were testable in one and 5 in two.
+Results | Five cohorts gave 38 testable targets, o | p1 s5	two	e targets were testable in one and 5 in two.
+Results | Five cohorts gave 38 testable targets, o | p1 s6	two	e 21 matched claims, 7 were testable in two independent cohorts (six RFI claims and
+Results | Five cohorts gave 38 testable targets, o | p1 s6	six	re testable in two independent cohorts (six RFI claims and the clade ratio) and 14 
+Results | Five cohorts gave 38 testable targets, o | p1 s6	one	I claims and the clade ratio) and 14 in one.
+Results | Five cohorts gave 38 testable targets, o | p1 s7	one	Targets testable in one cohort are single-cohort evidence: they
+Results | Five cohorts gave 38 testable targets, o | p1 s8	one	the 61 independent target-cohort tests, one may overlap with discovery animals: Wal
+Results | Five cohorts gave 38 testable targets, o | p1 s10	two	a fell below the prevalence filter, the two archaeal targets cannot be measured wit
+Results | Five cohorts gave 38 testable targets, o | p1 s10	two	ured with a bacterial amplicon, and the two phylum targets were omitted (Methods); 
+Results | None of the seven claims testable in two | p1 s1	seven	None of the seven matched claims testable in two independ
+Results | None of the seven claims testable in two | p1 s1	two	of the seven matched claims testable in two independent cohorts, nor Sharpea as a t
+Results | None of the seven claims testable in two | p1 s1	one	all failed on pooled q and on the leave-one-cohort-out condition, and the pooled es
+Results | None of the seven claims testable in two | p1 s1	four	was against the published direction for four of the five Li et al. claims under ANCO
+Results | None of the seven claims testable in two | p1 s1	five	the published direction for four of the five Li et al. claims under ANCOM-BC2 (all b
+Results | None of the seven claims testable in two | p1 s1	two	ANCOM-BC2 (all but Chloroflexi) and for two under CLR (Firmicutes and unclassified 
+Results | None of the seven claims testable in two | p1 s3	zero	l were imprecise and most were close to zero (for example Chloroflexi in Nelore, −0.
+Results | None of the seven claims testable in two | p1 s7	one	Sharpea had support in one cohort only (Wallace r = 0.171, 0.110 t
+Results | None of the seven claims testable in two | p1 s8	two	The two estimators gave the same pattern for fo
+Results | None of the seven claims testable in two | p1 s8	four	wo estimators gave the same pattern for four claims and different patterns for four,
+Results | None of the seven claims testable in two | p1 s8	four	 four claims and different patterns for four, so these patterns describe the estimat
+Results | None of the seven claims testable in two | p2 s1	seven	For all seven claims the sampling site, the trait and
+Results | None of the seven claims testable in two | p2 s2	five	The five Li et al. claims come from breed-specif
+Results | None of the seven claims testable in two | p2 s6	Two	Two Li et al. claims could also be tested i
+Results | None of the seven claims testable in two | p3 s2	two	|r| values at 80% power for unadjusted, two-sided per-cohort tests (α = 0.05) were 
+Results | None of the seven claims testable in two | p3 s6	two	, where the CLR estimate was 0.033; the two estimators differ in magnitude here, an
+Results | None of the seven claims testable in two | p3 s7	half	under CLR and 18 under ANCOM-BC2, about half, as expected without a shared signal; t
+Results | No feed efficiency association met the r | p2 s2	Six	Six of the eight are matched claims tested 
+Results | No feed efficiency association met the r | p2 s2	eight	Six of the eight are matched claims tested only in the 3
+Results | No feed efficiency association met the r | p2 s5	two	The other two are the only pooled exclusions, Prevote
+Results | No feed efficiency association met the r | p2 s6	two	None of the 13 targets tested in two or three cohorts excludes a benchmark i
+Results | No feed efficiency association met the r | p2 s6	three	None of the 13 targets tested in two or three cohorts excludes a benchmark in a publi
+Results | No feed efficiency association met the r | p3 s1	five	rmation and single-animal omission; the five Charolais r = 0.15 exclusions were less
+Results | No feed efficiency association met the r | p4 s1	Two	Two intervals exclude zero, both in the Cha
+Results | No feed efficiency association met the r | p4 s1	zero	Two intervals exclude zero, both in the Charolais animals and neit
+Results | No feed efficiency association met the r | p4 s2	zero	Both intervals excluded zero in all 30 leave-one-animal-out refits, 
+Results | No feed efficiency association met the r | p4 s2	one	intervals excluded zero in all 30 leave-one-animal-out refits, but neither did with
+Results | No feed efficiency association met the r | p4 s3	zero	No pooled interval excludes zero.
+Results | No feed efficiency association met the r | p5 s1	two	In the primary ANCOM-BC2 analysis, two patterns deserve mention.
+Results | No feed efficiency association met the r | p5 s2	three	nd Ruminococcus were each tested in all three cohorts (649 animals) yet had an effect
+Results | No feed efficiency association met the r | p5 s3	one	Selenomonas, the one Nelore RFI target that reproduced in it
+Results | No feed efficiency association met the r | p5 s3	two	d a positive pooled estimate across its two replication cohorts (r = 0.12, 95% CI 0
+Results | No methane association met the replicati | p1 s3	five	None of the five targets tested in both cohorts excludes
+Results | No methane association met the replicati | p1 s3	four	o, r = 0.030 (−0.285 to 0.339), and the four genera with discordant cohort estimates
+Results | No methane association met the replicati | p1 s4	zero	to 0.051, excluding both benchmarks and zero; that interval undercovered in simulati
+Results | No methane association met the replicati | p1 s5	Two	Two Wallace intervals, counted among the si
+Results | No methane association met the replicati | p1 s5	six	wo Wallace intervals, counted among the six, lie wholly against the published direc
+Results | No methane association met the replicati | p1 s7	three	ted linear model of the log ratio), the three primary targets were close to zero: the
+Results | No methane association met the replicati | p1 s7	zero	the three primary targets were close to zero: the M. gottschalkii to M. ruminantium 
+Results | No methane association met the replicati | p1 s9	four	These four estimates are on the raw scale.
+Results | No methane association met the replicati | p2 s2	zero	cause the Difford estimate was close to zero.
+Results | No methane association met the replicati | p3 s1	two	The clade ratio was examined for two expressions of methane (Fig. 4a).
+Results | No methane association met the replicati | p3 s6	zero	 Swedish farm, whereas no cell excluded zero for methane in g per day in either coho
+Results | Associations within one dairy cohort wer | p1 s4	one	 sometimes rejected many genera (313 in one Nelore replicate), so a discovery count
+Results | Associations within one dairy cohort wer | p1 s6	two	In that scan, the two shotgun-based cohorts shared slightly m
+Results | Associations within one dairy cohort wer | p2 s2	Three	Three sets of Wallace genera are used below: 
+Results | Associations within one dairy cohort wer | p2 s4	two	 no Difford genus had q < 0.05, and the two cohorts’ effects were negatively relate
+Results | Associations within one dairy cohort wer | p3 s1	one	sociations survived the omission of any one farm, but few were consistent across fa
+Results | Associations within one dairy cohort wer | p3 s2	seven	When each of the seven farms was left out in turn, all 29 feat
+Results | Associations within one dairy cohort wer | p3 s3	Three	Three of the four largest raw effects did not
+Results | Associations within one dairy cohort wer | p3 s3	four	Three of the four largest raw effects did not (Dialister,
+Results | Associations within one dairy cohort wer | p3 s3	one	 each a low-prevalence genus carried by one or two farms; the second largest, FD200
+Results | Associations within one dairy cohort wer | p3 s3	two	 low-prevalence genus carried by one or two farms; the second largest, FD2005, was 
+Results | Associations within one dairy cohort wer | p3 s4	four	 (including Prevotella_7, Prevotella_9, four other Prevotellaceae groups, Oribacteri
+Results | Associations within one dairy cohort wer | p3 s4	seven	gregate, which had the same sign in all seven farms.
+Results | Associations within one dairy cohort wer | p3 s5	seven	y farm, only 4 had the same sign in all seven farms and 9 in every farm where they co
+Results | Associations within one dairy cohort wer | p3 s6	zero	had a 95% prediction interval excluding zero under CLR (0 of 28 estimable), and only
+Results | Associations within one dairy cohort wer | p5 s2	two	n ρ = 0.16, p < 0.001; 0.33 and 0.35 in two of the three Italian farms), but not in
+Results | Associations within one dairy cohort wer | p5 s2	three	 p < 0.001; 0.33 and 0.35 in two of the three Italian farms), but not in Difford (0.0
+Results | Method checks: ANCOM-BC2 calibration, in | p1 s5	one	nera were called at nominal p < 0.05 in one shuffle, and up to 679 genera reached q
+Results | Method checks: ANCOM-BC2 calibration, in | p3 s3	Seventeen	Seventeen of the 18 pooled primary targets met th
+Results | Method checks: ANCOM-BC2 calibration, in | p3 s4	two	 price of valid coverage is width: with two or three cohorts, modified Knapp-Hartun
+Results | Method checks: ANCOM-BC2 calibration, in | p3 s4	three	of valid coverage is width: with two or three cohorts, modified Knapp-Hartung interva
+Results | Method checks: ANCOM-BC2 calibration, in | p4 s1	eight	ted in any of the 19 analysis versions, eight for feed efficiency and eleven for meth
+Results | Method checks: ANCOM-BC2 calibration, in | p4 s1	eleven	versions, eight for feed efficiency and eleven for methane: uncalibrated and calibrate
+Results | Method checks: ANCOM-BC2 calibration, in | p4 s3	one	The one label that changed was that of Eubacter
+Results | Method checks: ANCOM-BC2 calibration, in | p5 s2	four	None of the four diversity differences reported by Li et
+Results | Method checks: ANCOM-BC2 calibration, in | p5 s2	four	al. [6] was supported (q = 0.61 for all four).
+Discussion |  | p1 s2	seven	Of the 21 matched published claims, seven could be tested in two independent coho
+Discussion |  | p1 s2	two	lished claims, seven could be tested in two independent cohorts, and none met our r
+Discussion |  | p1 s2	one	nalyses (Methods); the remaining 14 had one independent test cohort and could not s
+Discussion |  | p1 s3	two	mission of each cohort in turn, so with two cohorts each must carry the association
+Discussion |  | p1 s4	zero	t estimates were imprecise and close to zero, and both dairy cohorts bounded the dai
+Discussion |  | p1 s4	zero	iation of the archaeal clade ratio near zero.
+Discussion |  | p1 s5	five	The five Li et al. claims were tested in only 82
+Discussion |  | p1 s5	two	ther than negative; in a post hoc test, two of them, Firmicutes and Chloroflexi, we
+Discussion |  | p1 s5	zero	, Firmicutes and Chloroflexi, were near zero in 567 Alberta cattle.
+Discussion |  | p1 s8	two	e targets in post hoc analyses, all but two in single cohorts and six of them in 30
+Discussion |  | p1 s8	six	yses, all but two in single cohorts and six of them in 30 Charolais animals compare
+Discussion |  | p1 s8	three	animals compared as extreme RFI groups, three of them because the interval lay wholly
+Discussion |  | p2 s1	one	The within-cohort results point to one possible reason.
+Discussion |  | p2 s2	one	llace cohort, stable to leaving out any one of its seven farms although rarely of t
+Discussion |  | p2 s2	seven	t, stable to leaving out any one of its seven farms although rarely of the same sign 
+Discussion |  | p2 s4	two	ds, and library size tracked methane in two farms, so a technical artefact is a lea
+Discussion |  | p2 s5	two	achine-learning re-analysis of the same two cohorts likewise found herd location am
+Discussion |  | p2 s7	two	ing and methane measurement between the two studies.
+Discussion |  | p2 s8	one	 can track methane or efficiency inside one production system because of the diet, 
+Discussion |  | p3 s2	five	ouped rumen genera from 2,496 cattle in five countries into co-abundance signatures 
+Discussion |  | p3 s2	one	 co-abundance signatures and found that one, dominated by UBA2810, was negatively a
+Discussion |  | p4 s3	one	een cohorts, and each Wallace farm held one breed.
+Discussion |  | p5 s2	one	onally hundreds of false discoveries in one dataset, with the worst behaviour on sp
+Discussion |  | p5 s8	one	hods [11], argues for running more than one method and reporting all of them.
+Discussion |  | p5 s9	nine	een 4% and 5% and still recovered about nine in ten planted effects of a calibrated 
+Discussion |  | p5 s9	ten	nd 5% and still recovered about nine in ten planted effects of a calibrated partial
+Discussion |  | p5 s10	two	procedures need the same scrutiny: with two or three cohorts, HKSJ intervals underc
+Discussion |  | p5 s10	three	res need the same scrutiny: with two or three cohorts, HKSJ intervals undercovered un
+Discussion |  | p6 s2	zero	e, and both dairy cohorts bound it near zero (each interval excludes r = 0.15), wher
+Discussion |  | p6 s2	one	ssociated with methane per kg intake in one independent dairy cohort under every as
+Discussion |  | p6 s3	one	That result rests on one cohort, on intake partly estimated from
+Discussion | Limitations | p1 s2	one	Of the 21 matched claims, 14 had one independent test cohort and could at mo
+Discussion | Limitations | p1 s2	two	ld at most reach single-cohort support; two RFI targets were fecal associations tes
+Discussion | Limitations | p1 s3	Nineteen	Nineteen feed efficiency targets and five methan
+Discussion | Limitations | p1 s3	five	Nineteen feed efficiency targets and five methane targets remain unresolved.
+Discussion | Limitations | p1 s5	five	RFI targets, all excluding r = 0.30 and five also r = 0.15, and 6 of the 11 methane 
+Discussion | Limitations | p1 s6	Twelve	Twelve of the 14 rest on a single cohort, six 
+Discussion | Limitations | p1 s6	six	elve of the 14 rest on a single cohort, six of them on the 30 Charolais animals, wh
+Discussion | Limitations | p1 s6	two	which compare extreme groups; the other two are the pooled Prevotella and Butyrivib
+Discussion | Limitations | p1 s7	four	e r = 0.15 exclusions were less stable, four of the five Charolais ones and the tota
+Discussion | Limitations | p1 s7	five	xclusions were less stable, four of the five Charolais ones and the total archaea ex
+Discussion | Limitations | p1 s9	two	The two pooled exclusions use modified Knapp-Ha
+Discussion | Limitations | p1 s9	zero	erate counts, compositional dependence, zero inflation or misclassification.
+Discussion | Limitations | p2 s2	two	rolais animals with both data types the two assays agreed most closely for the diet
+Discussion | Implications for future studies | p1 s1	Five	Five practices would make results of this ki
+Conclusions |  | p1 s1	seven	ations with feed efficiency or methane, seven could be evaluated in two independent c
+Conclusions |  | p1 s1	two	or methane, seven could be evaluated in two independent cohorts among five public c
+Conclusions |  | p1 s1	five	luated in two independent cohorts among five public cohorts of about 2,400 animals, 
+Conclusions |  | p1 s1	one	replication criterion; the other 14 had one test cohort and could not meet it, and 
+Conclusions |  | p1 s1	seven	nd none of the 17 other targets met it, seven of which had no published direction and
+Conclusions |  | p1 s3	one	Methane associations present within one dairy cohort were not supported in the 
+Conclusions |  | p1 s4	five	rait definitions we could test in these five cohorts.
+Conclusions |  | p1 s7	zero	tion with daily methane output was near zero in both dairy cohorts (each interval ex
+Figures |  | p2 s1	one	een a rumen taxon and a trait, found in one herd, is tested in cohorts that played 
+Figures |  | p2 s2	five	are not separated by this design. b The five public cohorts, with country, data type
+Figures |  | p2 s2	one	terature to the 38 testable in at least one independent cohort, the 21 matched clai
+Figures |  | p2 s2	two	stated direction) and the 7 testable in two independent cohorts. d The replication 
+Figures |  | p2 s2	two	ohort is left out in turn, so that with two cohorts each must carry the association
+Figures |  | p3 s1	seven	Fig. 2 The seven matched claims testable in two independ
+Figures |  | p3 s1	two	 2 The seven matched claims testable in two independent cohorts, with one transfer
+Figures |  | p3 s1	one	stable in two independent cohorts, with one transfer
+Figures |  | p4 s1	two	orrelations with 95% CIs in each of the two test cohorts, given the cohort’s design
+Figures |  | p4 s6	one	s a cross-phenotype transfer and is not one of the seven.
+Figures |  | p4 s6	seven	henotype transfer and is not one of the seven.
+Figures |  | p6 s1	Twenty	a Twenty-seven RFI targets in three beef cohorts
+Figures |  | p6 s1	seven	a Twenty-seven RFI targets in three beef cohorts (Nelo
+Figures |  | p6 s1	three	a Twenty-seven RFI targets in three beef cohorts (Nelore, n = 52; Charolais
+Figures |  | p6 s1	Eleven	Charolais, n = 30; Alberta, n = 567). b Eleven methane targets (g per day) in two dair
+Figures |  | p6 s1	two	b Eleven methane targets (g per day) in two dairy cohorts (Difford, n = 749; Wallac
+Figures |  | p6 s2	one	tion up to τ = 0.10); targets tested in one cohort show that cohort’s estimate and 
+Figures |  | p6 s5	three	uld round onto a benchmark are given to three decimals.
+Figures |  | p7 s1	two	Fig. 4 Methane associations in the two dairy cohorts: the archaeal clade ratio
+Figures |  | p8 s9	seven	least 10⁻⁴ in both Wallace (1,009 cows, seven farms) and Difford (749 cows, six herds
+Figures |  | p8 s9	six	ws, seven farms) and Difford (749 cows, six herds), with the same CLR reference in 
+Figures |  | p10 s2	one	hing Benjamini-Hochberg q < 0.05 in any one shuffle. b Standard deviation of W (est
+Tables |  | p2 s3	one	ntrast; the pass rule required at least one.
+Tables |  | p4 s2	seven	Methane cross-phenotype transfers: seven Nelore genera reported for residual met
+Tables |  | p5 s1	two	Table 3 Claims testable in two independent cohorts
+Tables | Table 3 | p6 c3	one	discordant / one cohort
+Tables | Table 3 | p8 c3	one	one cohort / bounded
+Tables |  | p6 s2	one	le fixed before this post hoc analysis: one cohort, at least one cohort interval ex
+Tables |  | p6 s2	one	post hoc analysis: one cohort, at least one cohort interval excludes 0 in the publi
+Tables |  | p6 s4	one	ion on pooled q ≥ 0.05 and on the leave-one-cohort-out condition.
+Tables |  | p6 s5	one	 in the published direction in at least one cohort with a pooled estimate in the pu
+
+## Excluded by rule (counts, then every excluded number)
+reference: 113
+figure/table/file/amendment number: 58
+unit attached (16S, CH4, 1/D): 13
+software name or version: 8
+version or release: 7
+date: 4
+year: 3
+unit attached (16S, CH4, 1/D)	16	Abstract	30 metatranscriptomes and 567 16S rRNA gene pro
+unit attached (16S, CH4, 1/D)	16	Abstract	e output (749 and 1,009 cows; 16S rRNA gene).
+reference	1	Background	ortance in cattle production [1, 2].
+reference	2	Background	ance in cattle production [1, 2].
+reference	3	Background	uted to the rumen microbiome [3–5].
+reference	5	Background	ed to the rumen microbiome [3–5].
+reference	6	Background	 and inefficient beef cattle [6, 7] and betwee
+reference	7	Background	d inefficient beef cattle [6, 7] and between h
+reference	5	Background	ters in sheep and dairy cows [5, 8–10].
+reference	8	Background	s in sheep and dairy cows [5, 8–10].
+reference	10	Background	in sheep and dairy cows [5, 8–10].
+reference	3	Background	or as targets for mitigation [3, 5].
+reference	5	Background	as targets for mitigation [3, 5].
+reference	11	Background	erent taxa for the same data [11].
+reference	12	Background	 such as diet, host and farm [12].
+unit attached (16S, CH4, 1/D)	16	Background	agenome, metatranscriptome or 16S rRNA gene dat
+reference	7	Background	iptome or 16S rRNA gene data [7, 13, 14], and 
+reference	13	Background	ome or 16S rRNA gene data [7, 13, 14], and two 
+reference	14	Background	or 16S rRNA gene data [7, 13, 14], and two larg
+unit attached (16S, CH4, 1/D)	16	Background	ual methane measurements with 16S rRNA gene dat
+reference	4	Background	ents with 16S rRNA gene data [4, 5].
+reference	5	Background	s with 16S rRNA gene data [4, 5].
+reference	15	Background	ot control false discoveries [15, 16], no evalu
+reference	16	Background	ontrol false discoveries [15, 16], no evaluated
+reference	17	Background	owerful and flexible at once [17], and simpler 
+reference	18	Background	able results across datasets [18].
+reference	19	Background	 recurred across populations [19].
+reference	20	Background	and dairy production systems [20].
+reference	21	Background	s most predictive of methane [21].
+reference	22	Background	 not specific to one disease [22], and that the
+reference	23	Background	 single studies could detect [23].
+figure/table/file/amendment number	1	Background	y (targets in Additional file 1, estimates in 
+figure/table/file/amendment number	2	Background	 estimates in Additional file 2).
+figure/table/file/amendment number	3	Background	by change, in Additional file 3.
+reference	24	Background	Because ANCOM-BC2 [24] produced infl
+figure/table/file/amendment number	4	Background	Additional file 4 shows the coho
+date	28	Methods	it entered version control on 28 October 2026, 
+date	2026	Methods	version control on 28 October 2026, and its first
+date	10	Methods	e upload of the repository on 10 November 2026,
+date	2026	Methods	the repository on 10 November 2026, after all pri
+version or release	1.0	Methods	Plan version 1.0 covered feed e
+figure/table/file/amendment number	5	Methods	 not be done (Additional file 5).
+figure/table/file/amendment number	3	Methods	Additional file 3 classes every 
+reference	25	Methods	re in the project repository [25].
+figure/table/file/amendment number	1	Methods	 design is summarized in Fig. 1.
+figure/table/file/amendment number	1	Methods	 cohorts were analysed (Table 1).
+reference	26	Methods	 European Nucleotide Archive [26–30].
+reference	30	Methods	ropean Nucleotide Archive [26–30].
+reference	13	Methods	eight and average daily gain [13, 31]; extreme 
+reference	31	Methods	t and average daily gain [13, 31]; extreme high
+year	2019	Methods	lage or grass silage diets in 2019 and 2020 [14];
+year	2020	Methods	rass silage diets in 2019 and 2020 [14]; RFI from
+reference	14	Methods	ilage diets in 2019 and 2020 [14]; RFI from Tab
+reference	7	Methods	t al. for the Alberta cohort [7]; methane in g
+reference	4	Methods	m S4 Table of Difford et al. [4]; and methane,
+reference	5	Methods	om Data S1 of Wallace et al. [5].
+figure/table/file/amendment number	2	Methods	olumns of Supplementary Table 2 of Conteville 
+reference	13	Methods	Table 2 of Conteville et al. [13], and the Char
+reference	32	Methods	eet in the deposited dataset [32].
+reference	33	Methods	predicted with NRC equations [33], with intake 
+reference	4	Methods	ission was estimated from it [4].
+reference	5	Methods	piration chambers in Finland [5].
+reference	34	Methods	s by alignment with minimap2 [34] to the ARS-UC
+reference	35	Methods	.3), an update of ARS-UCD1.2 [35]; the Nelore r
+software name or version	2	Methods	s were classified with Kraken 2 (v2.17.2) [36]
+reference	36	Methods	fied with Kraken 2 (v2.17.2) [36] and abundance
+reference	37	Methods	ith Bracken (v3.0.1; k = 35) [37] against a ful
+software name or version	2	Methods	inst a full-resolution Kraken 2 database built
+version or release	207	Methods	onomy Database (GTDB) release 207 genomes [38] d
+reference	38	Methods	e (GTDB) release 207 genomes [38] detected in a
+software name or version	2	Methods	The Kraken 2 Standard datab
+year	2024	Methods	en 2 Standard database (build 2024-06-05) and a s
+reference	39	Methods	62,443-genome Struo2 library [39] of GTDB relea
+version or release	207	Methods	 library [39] of GTDB release 207 were used as s
+unit attached (16S, CH4, 1/D)	16	Methods	 as sensitivity profile sets. 16S rRNA gene rea
+software name or version	5.2	Methods	 primer-trimmed with cutadapt 5.2 [40] and proce
+reference	40	Methods	er-trimmed with cutadapt 5.2 [40] and processed
+software name or version	1.38	Methods	[40] and processed with DADA2 1.38.0 [41] in R 4.
+reference	41	Methods	 processed with DADA2 1.38.0 [41] in R 4.5.3 [4
+version or release	4.5	Methods	d with DADA2 1.38.0 [41] in R 4.5.3 [42], with e
+reference	42	Methods	DADA2 1.38.0 [41] in R 4.5.3 [42], with error m
+software name or version	138.1	Methods	xonomy assigned against SILVA 138.1 [43] (minimum 
+reference	43	Methods	assigned against SILVA 138.1 [43] (minimum boot
+figure/table/file/amendment number	1	Methods	 of evidence (Additional file 1, sheet “Eviden
+reference	9	Methods	d for methane yield in sheep [9], each tested 
+reference	6	Methods	rs for the Li et al. targets [6]; community ty
+reference	9	Methods	6]; community types in sheep [9]); a linear as
+reference	6	Methods	x taxa reported by Li et al. [6] (target codes
+reference	13	Methods	n the Nelore discovery study [13] (codes N), an
+reference	5	Methods	chaea, reported without one) [5, 8, 10], three
+reference	8	Methods	ea, reported without one) [5, 8, 10], three se
+reference	10	Methods	 reported without one) [5, 8, 10], three second
+reference	8	Methods	, Kandleria and Megasphaera) [8, 9, 44], and t
+reference	9	Methods	andleria and Megasphaera) [8, 9, 44], and the 
+reference	44	Methods	leria and Megasphaera) [8, 9, 44], and the Nelo
+reference	13	Methods	nd the Nelore methane genera [13].
+figure/table/file/amendment number	1	Methods	t is given in Additional file 1.
+unit attached (16S, CH4, 1/D)	16	Methods	ohort’s SILVA assignments for 16S rRNA gene dat
+reference	45	Methods	jamini-Hochberg q below 0.05 [45].
+unit attached (16S, CH4, 1/D)	16	Methods	e cohorts, and applied to the 16S rRNA gene coh
+figure/table/file/amendment number	3	Methods	mary results (Additional file 3).
+version or release	2.4	Methods	nd target we fitted ANCOM-BC2 2.4.0 [24, 46] in 
+reference	24	Methods	et we fitted ANCOM-BC2 2.4.0 [24, 46] in R 4.3.
+reference	46	Methods	e fitted ANCOM-BC2 2.4.0 [24, 46] in R 4.3.3 wi
+version or release	4.3	Methods	ANCOM-BC2 2.4.0 [24, 46] in R 4.3.3 with the coh
+reference	47	Methods	n the target’s CLR abundance [47] (pseudocount 
+figure/table/file/amendment number	5	Methods	y as a check (Additional file 5).
+reference	48	Methods	 on abundance and covariates [48]; it assumes t
+software name or version	4.8	Methods	ts meta-analysis with metafor 4.8.0 [49], with B
+reference	49	Methods	-analysis with metafor 4.8.0 [49], with Benjami
+reference	45	Methods	ction within each target set [45].
+reference	4	Methods	 as a report (Difford et al. [4] for Succinivi
+reference	50	Methods	fied Knapp-Hartung intervals [50], in which the
+figure/table/file/amendment number	5	Methods	) up to 0.30 (Additional file 5).
+unit attached (16S, CH4, 1/D)	16	Methods	 265 (Charolais) or 10 to 11 (16S rRNA gene tab
+unit attached (16S, CH4, 1/D)	16	Methods	tome tables and 9,999 for the 16S rRNA gene tab
+version or release	1.0	Methods	nalyses named in plan version 1.0 or its early a
+reference	51	Methods	results had been seen: LinDA [51] and ALDEx2 [5
+reference	52	Methods	 seen: LinDA [51] and ALDEx2 [52], fitted to th
+reference	53	Methods	covariate-adjusted Hedges’ g [53] for the Charo
+reference	6	Methods	rences reported by Li et al. [6].
+reference	6	Methods	 in low-RFI Charolais steers [6] but which the
+figure/table/file/amendment number	5	Methods	 are given in Additional file 5.
+figure/table/file/amendment number	1	Results	strong design contrast (Table 1), so the pipel
+figure/table/file/amendment number	2	Results	d against daily output (Table 2; Additional fi
+figure/table/file/amendment number	1	Results	put (Table 2; Additional file 1, sheet “Eviden
+figure/table/file/amendment number	2	Results	ethanomassiliicoccaceae; Fig. 2, Table 3, Addi
+figure/table/file/amendment number	3	Results	siliicoccaceae; Fig. 2, Table 3, Additional fi
+figure/table/file/amendment number	4	Results	. 2, Table 3, Additional file 4).
+figure/table/file/amendment number	2	Results	blished direction, as in Fig. 2.
+reference	6	Results	s for Blautia and M. smithii [6], and were tes
+reference	13	Results	m the Nelore discovery study [13], was tested i
+reference	8	Results	d for methane yield in sheep [8] and for daily
+reference	10	Results	methane output in dairy cows [10], was tested a
+figure/table/file/amendment number	2	Results	the pooled estimates or Figs. 2 and 3.
+figure/table/file/amendment number	3	Results	oled estimates or Figs. 2 and 3.
+figure/table/file/amendment number	3	Results	e replication criterion (Fig. 3a).
+figure/table/file/amendment number	3	Results	gets and r = 0.15 for 5 (Fig. 3a).
+figure/table/file/amendment number	5	Results	ck (post hoc; Additional file 5).
+figure/table/file/amendment number	2	Results	overage rule (Additional file 2); exclusions b
+figure/table/file/amendment number	3	Results	are listed in Additional file 3.
+figure/table/file/amendment number	5	Results	ged no label (Additional file 5).
+figure/table/file/amendment number	3	Results	h r = 0.15 and r = 0.30 (Fig. 3b), all from a 
+reference	5	Results	in the Wallace cohort itself [5], so by the in
+figure/table/file/amendment number	4	Results	 expressions of methane (Fig. 4a).
+reference	10	Results	sh herd of Danielsson et al. [10].
+reference	8	Results	used both traits: Shi et al. [8] contrasted sh
+reference	10	Results	ntake, and Danielsson et al. [10] grouped cows 
+figure/table/file/amendment number	4	Results	24 of 61; median I² 83%; Fig. 4b), also with s
+figure/table/file/amendment number	4	Results	; same sign in 37 of 61; Fig. 4c), so even a c
+figure/table/file/amendment number	5	Results	, against 0.05 expected (Fig. 5a; Additional f
+figure/table/file/amendment number	5	Results	ted (Fig. 5a; Additional file 5: Table S1).
+figure/table/file/amendment number	5	Results	5 to 5.26 for ANCOM-BC2 (Fig. 5b).
+figure/table/file/amendment number	5	Results	 are given in Additional file 5.
+figure/table/file/amendment number	3	Results	ervals are conservative (Fig. 3; Additional fi
+figure/table/file/amendment number	5	Results	tive (Fig. 3; Additional file 5).
+figure/table/file/amendment number	5	Results	A and ALDEx2 (Additional file 5: Table S2).
+reference	6	Results	rences reported by Li et al. [6] was supported
+figure/table/file/amendment number	5	Results	ed in full in Additional file 5.
+reference	5	Discussion	 Succinivibrionaceae finding [5].
+reference	4	Discussion	measured with the same trait [4] the same gene
+reference	21	Discussion	s most predictive of methane [21].
+software name or version	138.1	Discussion	were classified against SILVA 138.1 using a common
+reference	19	Discussion	, Ireland, Italy and the UK) [19].
+reference	9	Discussion	ther than across all animals [9].
+reference	8	Discussion	erent methanogen composition [8].
+figure/table/file/amendment number	5	Discussion	ptome tables (Additional file 5: Table S1), an
+reference	15	Discussion	to control false discoveries [15, 16] and that 
+reference	16	Discussion	ontrol false discoveries [15, 16] and that none
+reference	17	Discussion	rforms well in every setting [17].
+reference	11	Discussion	disagreement between methods [11], argues for r
+reference	8	Discussion	d in the original sheep work [8], was positive
+unit attached (16S, CH4, 1/D)	16	Discussion	transcriptome data, SILVA for 16S rRNA gene dat
+figure/table/file/amendment number	1	Figures	Fig. 1 The question, 
+figure/table/file/amendment number	2	Figures	Fig. 2 The seven matc
+figure/table/file/amendment number	3	Figures	der the rule defined in Table 3.
+figure/table/file/amendment number	3	Figures	OM-BC2 estimates are in Table 3 and Additional
+figure/table/file/amendment number	4	Figures	n Table 3 and Additional file 4.
+figure/table/file/amendment number	3	Figures	Fig. 3 Cohort-specifi
+reference	6	Figures	Target codes: T, Li et al. [6]; N, Nelore di
+reference	13	Figures	]; N, Nelore discovery study [13]; C, canonical
+figure/table/file/amendment number	4	Figures	Fig. 4 Methane associ
+reference	10	Figures	p the Danielsson et al. herd [10].
+figure/table/file/amendment number	5	Figures	Fig. 5 Permutation di
+figure/table/file/amendment number	1	Tables	Table 1 Cohorts, data 
+reference	13	Tables	Nelore beef (PRJNA987743) [13, 26]
+reference	26	Tables	elore beef (PRJNA987743) [13, 26]
+reference	14	Tables	Charolais beef (PRJEB70895) [14, 27]
+reference	27	Tables	rolais beef (PRJEB70895) [14, 27]
+reference	7	Tables	Alberta beef (PRJNA393057) [7, 28]
+reference	28	Tables	lberta beef (PRJNA393057) [7, 28]
+unit attached (16S, CH4, 1/D)	16	Tables	16S rRNA gene
+reference	4	Tables	Difford dairy (PRJEB28065) [4, 29]
+reference	29	Tables	ifford dairy (PRJEB28065) [4, 29]
+unit attached (16S, CH4, 1/D)	16	Tables	16S rRNA gene, ba
+reference	5	Tables	Wallace dairy (PRJNA517480) [5, 30]
+reference	30	Tables	llace dairy (PRJNA517480) [5, 30]
+unit attached (16S, CH4, 1/D)	16	Tables	16S rRNA gene, pr
+reference	4	Tables	automated milking in Difford [4]; in Wallace i
+reference	5	Tables	spiration chambers (Finland) [5]. n, number of
+figure/table/file/amendment number	2	Tables	Table 2 Testable targe
+figure/table/file/amendment number	3	Tables	Table 3 Claims testabl
+figure/table/file/amendment number	2	Tables	r RFI or methane; unlike Fig. 2 and Additional
+figure/table/file/amendment number	4	Tables	ke Fig. 2 and Additional file 4, they are not 
+figure/table/file/amendment number	2	Tables	fects are in Additional files 2 and 4.
+figure/table/file/amendment number	4	Tables	are in Additional files 2 and 4.
