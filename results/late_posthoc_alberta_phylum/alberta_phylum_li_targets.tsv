@@ -1,0 +1,3 @@
+id	target	rank	n	df	prevalence	features	share_of_reads	r	lo	hi	published_dir	r_oriented	lo_oriented	hi_oriented	p_fl	B	excl0_pub	excl_against	excl_15_pub	excl_30_pub	status	analysis
+T2	Firmicutes	phylum	567	557	1.0	12	0.4288	0.002673501817333641	-0.0802758985838569	0.08558612765692897	-1	-0.002673501817333641	-0.08558612765692897	0.0802758985838569	0.9511	9999	False	False	True	True	ok	post hoc (10 December 2026): plan Section 4 phylum rank, omitted for Alberta in script 65
+T3	Chloroflexi	phylum	567	557	0.568	12	0.0007	0.07620845823526476	-0.006765904694554161	0.1581405973111885	-1	-0.07620845823526476	-0.1581405973111885	0.006765904694554161	0.0748	9999	False	False	True	True	ok	post hoc (10 December 2026): plan Section 4 phylum rank, omitted for Alberta in script 65
